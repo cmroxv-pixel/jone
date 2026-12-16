@@ -42,14 +42,10 @@ body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#f5f7fb;col
       <a href="#results" class="hover:text-navy-800">Browse trades</a>
       <button type="button" data-join class="hover:text-navy-800">Join as a pro</button>
     </nav>
-    <label class="ml-auto flex items-center gap-2 text-sm">
-      <span class="hidden sm:inline text-slate-500">Your area</span>
-      <span class="relative">
-        <svg class="h-4 w-4 absolute left-2.5 top-1/2 -translate-y-1/2 text-amber-600 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-        <select id="area" class="appearance-none pl-8 pr-8 h-10 rounded-xl border border-slate-300 bg-white font-semibold text-navy-900 text-base sm:text-sm cursor-pointer hover:border-navy-300"></select>
-        <svg class="h-4 w-4 absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
-      </span>
-    </label>
+    <button type="button" id="locBtn" class="ml-auto inline-flex items-center gap-2 h-10 pl-3 pr-3.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-navy-900 hover:border-navy-300 transition">
+      <svg class="h-4 w-4 text-amber-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+      <span id="locLabel">Set your location</span>
+    </button>
   </div>
 </header>
 
@@ -61,7 +57,21 @@ body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#f5f7fb;col
       <h1 class="text-[34px] sm:text-5xl font-extrabold leading-[1.05] tracking-tight">Describe the problem.<br><span class="text-amber-400">We'll find the right pro nearby.</span></h1>
       <p class="mt-4 text-navy-100 text-base sm:text-lg max-w-xl">Type what's wrong in your own words. We work out which trade you need, then show vetted local people who can come out soonest.</p>
 
-      <form id="searchForm" class="mt-7 bg-white rounded-2xl p-2 flex flex-col sm:flex-row gap-2 shadow-2xl shadow-navy-950/40" role="search">
+      <form id="locForm" class="mt-7" novalidate>
+        <label for="loc" class="block text-sm font-semibold text-white mb-2"><span class="inline-grid place-items-center h-5 w-5 mr-1.5 rounded-full bg-amber-500 text-navy-950 text-xs font-extrabold">1</span>Where are you?</label>
+        <div id="locBox" class="bg-white rounded-2xl p-2 flex flex-col sm:flex-row gap-2 shadow-2xl shadow-navy-950/40 transition">
+          <div class="relative flex-1">
+            <svg class="h-5 w-5 absolute left-3.5 top-1/2 -translate-y-1/2 text-amber-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <input id="loc" type="text" autocomplete="postal-code" autocapitalize="characters" spellcheck="false" maxlength="10" placeholder="Your full postcode, e.g. SW4 7AA" aria-describedby="locMsg" class="w-full h-12 pl-11 pr-3 rounded-xl text-base font-semibold uppercase placeholder:normal-case placeholder:font-normal text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400">
+          </div>
+          <button type="submit" id="locGo" class="h-12 px-5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm transition">Set location</button>
+          <button type="button" id="locGps" class="h-12 px-4 rounded-xl ring-1 ring-slate-300 hover:ring-navy-300 text-navy-900 font-semibold text-sm inline-flex items-center justify-center gap-2 transition"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg>Use my location</button>
+        </div>
+        <p id="locMsg" class="mt-2 text-sm text-navy-100" role="status" aria-live="polite">Enter your full postcode so we can find pros who can reach you.</p>
+      </form>
+
+      <p class="mt-6 mb-2 text-sm font-semibold text-white"><span class="inline-grid place-items-center h-5 w-5 mr-1.5 rounded-full bg-amber-500 text-navy-950 text-xs font-extrabold">2</span>What’s the problem?</p>
+      <form id="searchForm" class="bg-white rounded-2xl p-2 flex flex-col sm:flex-row gap-2 shadow-2xl shadow-navy-950/40" role="search">
         <label for="q" class="sr-only">Describe your household problem</label>
         <div class="relative flex-1">
           <svg class="h-5 w-5 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
@@ -70,7 +80,7 @@ body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#f5f7fb;col
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
           </button>
         </div>
-        <button class="h-14 px-7 rounded-xl bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-navy-950 font-bold text-base transition">Find help</button>
+        <button id="findBtn" class="h-14 px-7 rounded-xl bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-navy-950 font-bold text-base transition">Find help</button>
       </form>
 
       <div class="mt-4">
@@ -401,11 +411,12 @@ function avail(n){
 }
 
 /* ---------- State ---------- */
-const state={q:'',an:null,trade:'All',radius:10,today:false,sort:'best',area:0};
+const state={q:'',an:null,trade:'All',radius:10,today:false,sort:'best',loc:null};
+let pending=null;
 const booked=new Set();
 
 function compute(){
-  const o=AREAS[state.area],an=state.an;
+  const o=state.loc,an=state.an;
   let list=all().filter(w=>w.next<99).map(w=>({...w,dist:miles(o,w),match:[]}));
   let need=[];
   if(an&&an.ok){
@@ -429,7 +440,6 @@ function compute(){
 /* ---------- Rendering ---------- */
 const PILLS=['leaking kitchen tap','tripping fuse box','broken fence panel','overgrown hedge','blocked shower drain','slipped roof tiles','flatpack wardrobe','car battery flat','radaitor not warming up'];
 $('#pills').innerHTML=PILLS.map(p=>`<button type="button" data-pill="${esc(p)}" class="px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 ring-1 ring-white/15 text-sm font-medium text-white transition">${esc(p)}</button>`).join('');
-$('#area').innerHTML=AREAS.map((a,i)=>`<option value="${i}">${a.name}</option>`).join('');
 
 function renderChips(){
   const active=state.an&&state.an.ok?state.an.trade:state.trade;
@@ -522,7 +532,15 @@ const btnS='h-11 px-5 rounded-xl bg-white ring-1 ring-slate-300 hover:ring-navy-
 function render(){
   renderChips();renderDetect();
   const grid=$('#grid'),empty=$('#empty'),an=state.an;
-  const area=AREAS[state.area].name;
+  $('#findBtn').classList.toggle('opacity-60',!state.loc);
+  if(!state.loc){
+    grid.innerHTML='';empty.classList.remove('hidden');
+    $('#resTitle').textContent='Where are you?';
+    $('#resSub').textContent='Add your exact location to see tradespeople near you.';
+    empty.innerHTML=emptyBox('pin','Enter your postcode first','We need your full postcode to work out who can reach you, how far they’d travel and what they’ll charge.',`<button type="button" data-setloc class="${btnP}">Enter my postcode</button>`);
+    return;
+  }
+  const area=state.loc.name;
   if(an&&!an.ok){
     grid.innerHTML='';empty.classList.remove('hidden');
     $('#resTitle').textContent='We couldn’t pin that one down';
@@ -554,6 +572,7 @@ function render(){
 
 /* ---------- Search actions ---------- */
 function runSearch(text,scroll=true){
+  if(!state.loc){pending={q:text};$('#q').value=text.trim();needLoc();return}
   state.q=text.trim();
   $('#q').value=state.q;
   $('#clearQ').classList.toggle('hidden',!state.q);
@@ -563,6 +582,7 @@ function runSearch(text,scroll=true){
   if(scroll)$('#results').scrollIntoView({behavior:'smooth',block:'start'});
 }
 function setTrade(t){
+  if(!state.loc){pending={trade:t};needLoc();return}
   state.q='';state.an=null;state.trade=t;
   $('#q').value='';$('#clearQ').classList.add('hidden');
   render();
@@ -572,13 +592,14 @@ $('#searchForm').addEventListener('submit',e=>{e.preventDefault();runSearch($('#
 $('#q').addEventListener('input',e=>$('#clearQ').classList.toggle('hidden',!e.target.value));
 $('#clearQ').addEventListener('click',()=>{setTrade('All');$('#q').focus()});
 $('#pills').addEventListener('click',e=>{const b=e.target.closest('[data-pill]');if(b)runSearch(b.dataset.pill)});
-$('#area').addEventListener('change',e=>{state.area=+e.target.value;render()});
 $('#sort').addEventListener('change',e=>{state.sort=e.target.value;render()});
 $('#today').addEventListener('click',()=>{state.today=!state.today;render()});
 
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-trade],[data-radius],[data-fallback],[data-today-off],[data-book],[data-join],[data-verify]');
+  const t=e.target.closest('[data-trade],[data-radius],[data-fallback],[data-today-off],[data-book],[data-join],[data-verify],[data-setloc]');
   if(!t||t.closest('#mp'))return;
+  if(t.hasAttribute('data-setloc')){needLoc();return}
+  if(!state.loc&&(t.dataset.book||t.dataset.fallback)){needLoc();return}
   if(t.dataset.trade){setTrade(t.dataset.trade);return}
   if(t.dataset.radius!==undefined){state.radius=+t.dataset.radius;render();return}
   if(t.dataset.fallback){state.radius=state.radius&&state.radius<10?10:state.radius;state.today=false;setTrade('Handyman');return}
@@ -586,6 +607,67 @@ document.addEventListener('click',e=>{
   if(t.hasAttribute('data-join')){openJoin();return}
   if(t.dataset.verify){toggleVerify(t.dataset.verify);return}
   if(t.dataset.book)openBooking(t.dataset.book);
+});
+
+/* ---------- Location ---------- */
+const PC_FULL=/^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/i,PC_PART=/^[A-Z]{1,2}\d[A-Z\d]?$/i;
+const fmtPC=v=>{v=v.toUpperCase().replace(/\s+/g,'');return v.slice(0,-3)+' '+v.slice(-3)};
+function locMsg(text,kind){
+  const m=$('#locMsg');m.textContent=text;
+  m.className='mt-2 text-sm '+(kind==='err'?'text-amber-300 font-semibold':kind==='ok'?'text-emerald-300 font-semibold':'text-navy-100');
+  $('#locBox').classList.toggle('ring-4',kind==='err');$('#locBox').classList.toggle('ring-amber-400',kind==='err');
+}
+function needLoc(){
+  locMsg('Enter your full postcode first, then we’ll show you who can help.','err');
+  window.scrollTo({top:0,behavior:'smooth'});
+  setTimeout(()=>$('#loc').focus({preventScroll:true}),250);
+}
+function busyLoc(on){
+  $('#locGo').disabled=on;$('#locGps').disabled=on;
+  $('#locGo').textContent=on?'Checking…':'Set location';
+}
+function applyLoc(r){
+  const place=r.admin_ward||r.parish||r.admin_district||r.postcode;
+  state.loc={name:`${place}, ${r.postcode}`,pc:r.postcode,lat:r.latitude,lng:r.longitude};
+  $('#loc').value=r.postcode;
+  $('#locLabel').textContent=r.postcode;
+  locMsg(`✓ Showing pros near ${place} (${r.postcode}). Type a new postcode to change it.`,'ok');
+  const p=pending;pending=null;
+  if(p&&p.q&&p.q.trim())runSearch(p.q);
+  else if(p&&p.trade)setTrade(p.trade);
+  else{render();$('#q').focus({preventScroll:true})}
+}
+async function setLocation(raw){
+  const v=raw.trim();
+  if(!v){locMsg('Type your full postcode first, like SW4 7AA.','err');return}
+  if(PC_PART.test(v.replace(/\s+/g,''))){locMsg(`“${v.toUpperCase()}” is only the first half of a postcode. Add the last part too, like ${v.toUpperCase()} 7AA.`,'err');return}
+  if(!PC_FULL.test(v)){locMsg('That doesn’t look like a UK postcode. Try something like SW4 7AA.','err');return}
+  busyLoc(true);
+  try{
+    const res=await fetch('https://api.postcodes.io/postcodes/'+encodeURIComponent(fmtPC(v)));
+    if(res.status===404){locMsg(`We couldn’t find ${fmtPC(v)}. Check it and try again.`,'err');return}
+    const j=await res.json();
+    if(!j||!j.result)throw new Error('bad');
+    applyLoc(j.result);
+  }catch(err){locMsg('We couldn’t check your postcode just now. Check your connection and try again.','err')}
+  finally{busyLoc(false)}
+}
+$('#locForm').addEventListener('submit',e=>{e.preventDefault();setLocation($('#loc').value)});
+$('#locBtn').addEventListener('click',()=>{window.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>{$('#loc').focus({preventScroll:true});$('#loc').select()},250)});
+$('#loc').addEventListener('input',()=>{if($('#locBox').classList.contains('ring-4'))locMsg(state.loc?`Showing pros near ${state.loc.name}. Press Set location to change it.`:'Enter your full postcode so we can find pros who can reach you.')});
+$('#locGps').addEventListener('click',()=>{
+  if(!navigator.geolocation){locMsg('Your browser can’t share your location. Type your postcode instead.','err');return}
+  busyLoc(true);locMsg('Finding you…');
+  navigator.geolocation.getCurrentPosition(async pos=>{
+    try{
+      const {latitude:lat,longitude:lng}=pos.coords;
+      const res=await fetch(`https://api.postcodes.io/postcodes?lon=${lng}&lat=${lat}&limit=1&radius=2000`);
+      const j=await res.json();
+      if(!j||!j.result||!j.result.length){locMsg('We couldn’t match where you are to a UK postcode. Type your postcode instead.','err');return}
+      applyLoc(j.result[0]);
+    }catch(err){locMsg('We couldn’t check your location just now. Type your postcode instead.','err')}
+    finally{busyLoc(false)}
+  },()=>{busyLoc(false);locMsg('We couldn’t get your location. Type your postcode instead.','err')},{enableHighAccuracy:true,timeout:10000});
 });
 
 /* ---------- Booking modal ---------- */
@@ -602,7 +684,7 @@ function dayName(n){return n===0?'Today':n===1?'Tomorrow':dayDate(n).toLocaleDat
 function openBooking(id){
   const w={...all().find(x=>String(x.id)===String(id))};
   mode='book';
-  w.dist=miles(AREAS[state.area],w);
+  w.dist=miles(state.loc,w);
   const an=state.an&&state.an.ok?state.an:null;
   const match=an?w.skills.filter(s=>an.skills.some(k=>k.skill===s)):[];
   const dow=(new Date().getDay()+6)%7,days=[];
