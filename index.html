@@ -184,19 +184,30 @@ body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#f6f7f9;col
 </div>
 
 <!-- Welcome gate: needs a postcode and a problem before the site can be used -->
-<div id="gate" class="fixed inset-0 z-[60] bg-black/80 backdrop-blur-sm overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+<div id="gate" class="fixed inset-0 z-[60] bg-neutral-950/75 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
   <div class="min-h-full grid place-items-center p-4">
-    <form id="gateForm" class="pop-in w-full max-w-md bg-white rounded-3xl p-6 sm:p-8 shadow-2xl" novalidate>
-      <p class="text-xs font-bold tracking-wider uppercase text-amber-600">Welcome to Jone</p>
-      <h2 id="gateTitle" class="mt-1 text-2xl font-extrabold text-navy-900">Let’s find you the right pro</h2>
-      <p class="mt-1 text-sm text-slate-600">Tell us where you are and what needs fixing, and we’ll show you who can help.</p>
-      <label for="gpc" class="mt-5 block text-sm font-semibold text-slate-800">Your postcode</label>
-      <input id="gpc" type="text" autocomplete="postal-code" autocapitalize="characters" spellcheck="false" maxlength="10" placeholder="e.g. SW4 7AA" class="mt-1.5 w-full h-12 px-4 rounded-xl border border-slate-300 text-base text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-amber-400 font-semibold uppercase placeholder:normal-case placeholder:font-normal">
-      <label for="gq" class="mt-4 block text-sm font-semibold text-slate-800">What’s the problem?</label>
-      <input id="gq" type="text" autocomplete="off" maxlength="200" placeholder="e.g. leaking kitchen tap" class="mt-1.5 w-full h-12 px-4 rounded-xl border border-slate-300 text-base text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-amber-400">
-      <p id="gateMsg" role="alert" class="mt-3 min-h-5 text-sm font-semibold text-amber-700"></p>
-      <button id="gateGo" class="mt-2 w-full h-12 rounded-xl bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-white font-bold transition disabled:opacity-60">Find help</button>
-      <p class="mt-4 text-center text-sm text-slate-500">Are you a tradesperson? <button type="button" id="gatePro" class="font-semibold text-navy-800 underline underline-offset-2">Join as a pro</button></p>
+    <form id="gateForm" class="pop-in w-full max-w-[420px] bg-white rounded-xl ring-1 ring-black/5 shadow-[0_30px_60px_-15px_rgba(0,0,0,.5)]" novalidate>
+      <div class="p-6 sm:p-7">
+        <div class="flex items-center gap-2"><svg class="h-7 w-7 block" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#0a0a0a"/><path d="M8.5 23.5 24 10.5l15.5 13" fill="none" stroke="#2563eb" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.5 22v14.5a2 2 0 0 0 2 2h17a2 2 0 0 0 2-2V22" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="m18.5 29.5 4 4 7.5-8.5" fill="none" stroke="#2563eb" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="text-[15px] font-extrabold tracking-tight text-navy-900">Jone</span></div>
+        <h2 id="gateTitle" class="mt-6 text-[22px] leading-tight font-bold tracking-tight text-navy-900">What needs fixing, and where?</h2>
+        <p class="mt-1.5 text-[15px] text-slate-500">We’ll show you tradespeople nearby who can do it.</p>
+        <div class="mt-6 space-y-4">
+          <div>
+            <label for="gq" class="block text-[13px] font-medium text-slate-700">The problem</label>
+            <input id="gq" type="text" autocomplete="off" maxlength="200" placeholder="Leaking kitchen tap" class="mt-1.5 block w-full h-11 px-3 rounded-md border border-slate-300 bg-white text-[15px] text-slate-900 placeholder:text-slate-400 transition-colors hover:border-slate-400 focus:outline-none focus:border-navy-900 focus:ring-1 focus:ring-navy-900">
+          </div>
+          <div>
+            <label for="gpc" class="block text-[13px] font-medium text-slate-700">Your postcode</label>
+            <input id="gpc" type="text" autocomplete="postal-code" autocapitalize="characters" spellcheck="false" maxlength="10" placeholder="SW4 7AA" class="mt-1.5 block w-full h-11 px-3 rounded-md border border-slate-300 bg-white text-[15px] text-slate-900 placeholder:text-slate-400 transition-colors hover:border-slate-400 focus:outline-none focus:border-navy-900 focus:ring-1 focus:ring-navy-900 uppercase placeholder:normal-case">
+          </div>
+        </div>
+        <p id="gateMsg" role="alert" class="mt-3 min-h-5 text-[13px] font-medium text-amber-700"></p>
+        <button id="gateGo" class="mt-1 w-full h-11 rounded-md bg-navy-900 hover:bg-navy-700 active:bg-black text-white text-[15px] font-semibold transition-colors disabled:opacity-60">Show me who can help</button>
+      </div>
+      <div class="px-6 sm:px-7 py-3.5 border-t border-slate-100 bg-slate-50 rounded-b-xl flex items-center justify-between gap-3 text-[13px]">
+        <span class="text-slate-500">Are you a tradesperson?</span>
+        <button type="button" id="gatePro" class="font-semibold text-amber-600 hover:text-amber-700">Join as a pro →</button>
+      </div>
     </form>
   </div>
 </div>
@@ -775,7 +786,7 @@ const gateBehind=()=>[...document.body.children].filter(el=>el.id!=='gate'&&el.t
 function openGate(){
   gateBehind().forEach(el=>el.inert=true);
   document.body.style.overflow='hidden';
-  setTimeout(()=>$('#gpc').focus(),50);
+  setTimeout(()=>$('#gq').focus(),50);
 }
 function closeGate(){
   const g=$('#gate');if(!g)return;
@@ -787,13 +798,13 @@ function gateMsg(t,field){$('#gateMsg').textContent=t;if(field)$(field).focus()}
 $('#gateForm').addEventListener('submit',async e=>{
   e.preventDefault();
   const pc=$('#gpc').value,q=$('#gq').value.trim();
+  if(q.length<3){gateMsg('Tell us what needs fixing, like “leaking kitchen tap”.','#gq');return}
   const bad=checkPC(pc);
   if(bad){gateMsg(bad,'#gpc');return}
-  if(q.length<3){gateMsg('Tell us what needs fixing, like “leaking kitchen tap”.','#gq');return}
   gateMsg('');
   $('#gateGo').disabled=true;$('#gateGo').textContent='Checking your postcode…';
   const r=await lookupPC(pc);
-  $('#gateGo').disabled=false;$('#gateGo').textContent='Find help';
+  $('#gateGo').disabled=false;$('#gateGo').textContent='Show me who can help';
   if(r.err){gateMsg(r.err,'#gpc');return}
   closeGate();
   pending={q};
@@ -802,7 +813,7 @@ $('#gateForm').addEventListener('submit',async e=>{
 $('#gpc').addEventListener('input',()=>gateMsg(''));
 $('#gq').addEventListener('input',()=>gateMsg(''));
 $('#gatePro').addEventListener('click',()=>{closeGate();openJoin()});
-const gateAC=pcAutocomplete($('#gpc'),()=>{gateMsg('');$('#gq').focus()});
+const gateAC=pcAutocomplete($('#gpc'),()=>{gateMsg('');($('#gq').value.trim()?$('#gateGo'):$('#gq')).focus()});
 pcAutocomplete($('#loc'),pc=>setLocation(pc));
 document.addEventListener('keydown',e=>{
   if(!$('#gate'))return;
