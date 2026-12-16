@@ -43,7 +43,7 @@ body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#f6f7f9;col
       <button type="button" data-join class="hover:text-navy-800">Join as a pro</button>
     </nav>
     <button type="button" id="locBtn" class="ml-auto inline-flex items-center gap-2 h-10 pl-3 pr-3.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-navy-900 hover:border-navy-300 transition">
-      <svg class="h-4 w-4 text-amber-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+
       <span id="locLabel">Set your location</span>
     </button>
   </div>
@@ -61,11 +61,11 @@ body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#f6f7f9;col
         <label for="loc" class="block text-sm font-semibold text-white mb-2"><span class="inline-grid place-items-center h-5 w-5 mr-1.5 rounded-full bg-amber-500 text-white text-xs font-extrabold">1</span>Where are you?</label>
         <div id="locBox" class="bg-white rounded-2xl p-2 flex flex-col sm:flex-row gap-2 shadow-2xl shadow-navy-950/40 transition">
           <div class="relative flex-1">
-            <svg class="h-5 w-5 absolute left-3.5 top-1/2 -translate-y-1/2 text-amber-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-            <input id="loc" type="text" autocomplete="postal-code" autocapitalize="characters" spellcheck="false" maxlength="10" placeholder="Your full postcode, e.g. SW4 7AA" aria-describedby="locMsg" class="w-full h-12 pl-11 pr-3 rounded-xl text-base font-semibold uppercase placeholder:normal-case placeholder:font-normal text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400">
+
+            <input id="loc" type="text" autocomplete="postal-code" autocapitalize="characters" spellcheck="false" maxlength="10" placeholder="Your full postcode, e.g. SW4 7AA" aria-describedby="locMsg" class="w-full h-12 px-4 rounded-xl text-base font-semibold uppercase placeholder:normal-case placeholder:font-normal text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400">
           </div>
           <button type="submit" id="locGo" class="h-12 px-5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm transition">Set location</button>
-          <button type="button" id="locGps" class="h-12 px-4 rounded-xl ring-1 ring-slate-300 hover:ring-navy-300 text-navy-900 font-semibold text-sm inline-flex items-center justify-center gap-2 transition"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg>Use my location</button>
+          <button type="button" id="locGps" class="h-12 px-4 rounded-xl ring-1 ring-slate-300 hover:ring-navy-300 text-navy-900 font-semibold text-sm inline-flex items-center justify-center gap-2 transition">Use my location</button>
         </div>
         <p id="locMsg" class="mt-2 text-sm text-navy-100" role="status" aria-live="polite">Enter your full postcode so we can find pros who can reach you.</p>
       </form>
@@ -89,9 +89,9 @@ body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#f6f7f9;col
       </div>
 
       <ul class="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-sm text-navy-100">
-        <li class="flex items-center gap-2"><svg class="h-4 w-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>ID-checked and insured</li>
-        <li class="flex items-center gap-2"><svg class="h-4 w-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Upfront call-out prices</li>
-        <li class="flex items-center gap-2"><svg class="h-4 w-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Book in under a minute</li>
+        <li>ID-checked and insured</li>
+        <li>Upfront call-out prices</li>
+        <li>Book in under a minute</li>
       </ul>
     </div>
 
@@ -101,15 +101,12 @@ body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#f6f7f9;col
         <p class="font-semibold text-white">How we rank your matches</p>
         <div class="mt-5 space-y-4">
           <div class="flex gap-4 items-start">
-            <span class="h-11 w-11 shrink-0 rounded-xl bg-amber-500 text-white grid place-items-center"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
             <div class="flex-1"><div class="flex justify-between text-sm"><b>Skill match</b><span class="text-navy-200">50%</span></div><div class="h-2 mt-2 rounded-full bg-white/10"><div class="h-2 rounded-full bg-amber-400" style="width:50%"></div></div><p class="text-sm text-navy-200 mt-1.5">Has the exact skill your problem needs</p></div>
           </div>
           <div class="flex gap-4 items-start">
-            <span class="h-11 w-11 shrink-0 rounded-xl bg-white text-navy-900 grid place-items-center"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
             <div class="flex-1"><div class="flex justify-between text-sm"><b>Proximity</b><span class="text-navy-200">30%</span></div><div class="h-2 mt-2 rounded-full bg-white/10"><div class="h-2 rounded-full bg-white" style="width:30%"></div></div><p class="text-sm text-navy-200 mt-1.5">Closer pros arrive faster and charge less to travel</p></div>
           </div>
           <div class="flex gap-4 items-start">
-            <span class="h-11 w-11 shrink-0 rounded-xl bg-blue-400 text-white grid place-items-center"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
             <div class="flex-1"><div class="flex justify-between text-sm"><b>Availability</b><span class="text-navy-200">20%</span></div><div class="h-2 mt-2 rounded-full bg-white/10"><div class="h-2 rounded-full bg-blue-400" style="width:20%"></div></div><p class="text-sm text-navy-200 mt-1.5">Who can come today, tomorrow or later this week</p></div>
           </div>
         </div>
@@ -207,7 +204,7 @@ const P={
   spark:'<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
   search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>'
 };
-const ic=(n,c='h-4 w-4',sw=2.2)=>`<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
+const ic=(n,c='h-4 w-4',sw=2.2)=>n!=='x'?'':`<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=s=>document.querySelector(s);
 const plural=t=>t==='Handyman'?'handymen':t.toLowerCase()+'s';
@@ -465,7 +462,6 @@ function renderDetect(){
   const confC=an.ai?'bg-blue-100 text-blue-800':an.conf==='Strong match'?'bg-blue-100 text-blue-800':an.conf==='Good match'?'bg-blue-100 text-blue-800':'bg-amber-100 text-amber-900';
   el.classList.remove('hidden');
   el.innerHTML=`<div class="card-in bg-white rounded-2xl border border-slate-200 shadow-lg shadow-navy-900/5 p-4 sm:p-5 flex flex-col sm:flex-row gap-4 sm:items-center">
-    <span class="h-14 w-14 shrink-0 rounded-2xl ${T.soft} grid place-items-center">${ic(T.icon,'h-7 w-7')}</span>
     <div class="flex-1">
       <div class="flex flex-wrap items-center gap-2">
         <p class="text-lg font-bold text-navy-900">Looks like a job for ${aOr(an.trade)}</p>
@@ -496,10 +492,9 @@ function card(w,i,showMatch){
     <div class="flex items-start gap-3">
       <div class="relative shrink-0">
         <div class="h-14 w-14 rounded-full overflow-hidden ring-2 ring-white shadow-sm">${avatar(w,56)}</div>
-        <span class="absolute -bottom-1 -right-1 h-6 w-6 rounded-full ${T.solid} text-white grid place-items-center ring-2 ring-white">${ic(T.icon,'h-3.5 w-3.5',2.5)}</span>
       </div>
       <div class="flex-1">
-        <div class="flex items-center gap-1.5"><h3 class="font-bold text-navy-900 truncate">${esc(w.name)}</h3>${w.verified?`<span class="text-blue-600 shrink-0" title="ID-checked and insured">${ic('shield','h-4 w-4',2.4)}</span>`:w.real?'<span class="shrink-0 text-[11px] font-semibold text-slate-500 bg-slate-100 rounded px-1.5 py-0.5">Unverified</span>':''}</div>
+        <div class="flex items-center gap-1.5"><h3 class="font-bold text-navy-900 truncate">${esc(w.name)}</h3>${w.verified?`<span class="shrink-0 text-[11px] font-semibold text-blue-700 bg-blue-50 rounded px-1.5 py-0.5" title="ID-checked and insured">Verified</span>`:w.real?'<span class="shrink-0 text-[11px] font-semibold text-slate-500 bg-slate-100 rounded px-1.5 py-0.5">Unverified</span>':''}</div>
         <p class="text-sm text-slate-500 truncate">${w.trade}${w.tag&&w.tag!==w.trade?' · '+esc(w.tag):''}</p>
         <div class="flex items-center gap-1.5 mt-1">${w.rating==null?'<span class="text-xs font-bold text-amber-900 bg-amber-100 rounded-full px-2 py-0.5">New on Jone</span><span class="text-xs text-slate-500">No reviews yet</span>':`${stars(w.rating)}<span class="text-sm font-bold text-slate-800">${w.rating.toFixed(1)}</span><span class="text-xs text-slate-500">(${w.reviews} reviews)</span>`}</div>
       </div>
@@ -526,7 +521,6 @@ function card(w,i,showMatch){
 
 function emptyBox(icon,title,body,buttons){
   return `<div class="card-in bg-white rounded-2xl border border-dashed border-slate-300 p-8 sm:p-10 text-center">
-    <span class="mx-auto h-14 w-14 rounded-2xl bg-navy-50 text-navy-700 grid place-items-center">${ic(icon,'h-7 w-7')}</span>
     <h3 class="mt-4 text-xl font-bold text-navy-900">${title}</h3>
     <p class="mt-2 text-slate-600 max-w-md mx-auto">${body}</p>
     <div class="mt-6 flex flex-wrap justify-center gap-3">${buttons}</div>
@@ -674,7 +668,7 @@ function applyLoc(r){
   state.loc={name:`${place}, ${r.postcode}`,pc:r.postcode,lat:r.latitude,lng:r.longitude};
   $('#loc').value=r.postcode;
   $('#locLabel').textContent=r.postcode;
-  locMsg(`✓ Showing pros near ${place} (${r.postcode}). Type a new postcode to change it.`,'ok');
+  locMsg(`Showing pros near ${place} (${r.postcode}). Type a new postcode to change it.`,'ok');
   const p=pending;pending=null;
   if(p&&p.q&&p.q.trim())runSearch(p.q);
   else if(p&&p.trade)setTrade(p.trade);
@@ -832,7 +826,6 @@ $('#modal').addEventListener('submit',e=>{
   const when=`${dayName(bk.day)}, ${dayDate(bk.day).toLocaleDateString('en-GB',{day:'numeric',month:'long'})} at ${SLOTS[bk.slot]}`;
   const low=w.callout+w.rate*bk.hours,high=low+w.rate;
   $('#mp').innerHTML=`<div class="p-6 sm:p-8 text-center">
-    <span class="mx-auto h-16 w-16 rounded-full bg-blue-100 text-blue-600 grid place-items-center">${ic('check','h-8 w-8',3)}</span>
     <h2 id="mTitle" class="mt-4 text-2xl font-extrabold text-navy-900">Booking request confirmed</h2>
     <p class="mt-1 text-slate-600">Thanks, ${esc(name.split(' ')[0])}. In the live service ${esc(w.name.split(' ')[0])} would confirm by text within 30 minutes.</p>
     <dl class="mt-6 text-left rounded-2xl bg-slate-50 ring-1 ring-slate-200 divide-y divide-slate-200 text-sm">
@@ -900,7 +893,6 @@ function openJoin(){
   mode='pro';
   if(!db||!me){
     $('#mp').innerHTML=`<div class="p-6 sm:p-8 text-center">
-      <span class="mx-auto h-14 w-14 rounded-2xl bg-navy-50 text-navy-700 grid place-items-center">${ic('toolbox','h-7 w-7')}</span>
       <h2 id="mTitle" class="mt-4 text-xl font-extrabold text-navy-900">${window.claude?'Joining needs a signed-in link':'Pro sign-ups open soon'}</h2>
       <p class="mt-2 text-slate-600">${window.claude?'Open this page from its claude.ai link while signed in to add your listing.':'We’re getting accounts ready so tradespeople can list themselves. Check back shortly.'}</p>
       <button type="button" data-close class="${btnP} mt-6 w-full">OK</button></div>`;
