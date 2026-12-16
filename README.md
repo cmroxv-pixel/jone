@@ -10,6 +10,16 @@ This is a static site: plain HTML, vanilla JavaScript and a prebuilt Tailwind st
 2. In Vercel, choose **Add New → Project** and import the repo.
 3. Leave the framework preset as **Other**, leave the build command empty, and click **Deploy**.
 
+## Turn on AI matching
+
+When someone searches, the page asks `/api/match` (in the `api` folder) to send their problem and the nearby pros to Claude. Claude picks the trade, the skills, how urgent it is, and the best people for the job, with a short reason for each. If AI isn't set up or fails, the site uses its built-in keyword matching instead.
+
+1. Get an API key from https://console.anthropic.com (it needs credit on the account).
+2. In Vercel, open the project → **Settings → Environment Variables**.
+3. Add `ANTHROPIC_API_KEY` with your key, then redeploy.
+
+It uses the `claude-haiku-5-5` model by default. To use a different model, add a `JONE_AI_MODEL` variable.
+
 ## Edit the styles
 
 `styles.css` is generated from the Tailwind classes in `index.html`. If you add new Tailwind classes, rebuild it:
