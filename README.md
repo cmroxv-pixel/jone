@@ -31,6 +31,13 @@ Tradespeople create an account with their email and a password, then publish, ed
 
 To give someone the Verified badge, open **Table Editor → pros** in Supabase and tick `verified` on their row. Pros can't do this themselves.
 
+## Turn on "Continue with Google"
+
+1. In Google Cloud Console (https://console.cloud.google.com), create a project, then set up **APIs & Services → OAuth consent screen** (External, app name "Jone").
+2. Go to **Credentials → Create credentials → OAuth client ID → Web application**. Under **Authorised redirect URIs** add `https://ucpbpitxurgspltwsatu.supabase.co/auth/v1/callback`. Copy the Client ID and Client secret.
+3. In Supabase, open **Authentication → Sign In / Providers → Google**, switch it on, paste the Client ID and secret, and save.
+4. In Supabase, open **Authentication → URL Configuration**. Set **Site URL** to your live site (for example `https://your-site.vercel.app`) and add `https://your-site.vercel.app/**` under **Redirect URLs**.
+
 ## Edit the styles
 
 `styles.css` is generated from the Tailwind classes in `index.html`. If you add new Tailwind classes, rebuild it:
