@@ -8,9 +8,10 @@
 <link rel="stylesheet" href="styles.css">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light}
+.wordmark{font-family:'Lora',Georgia,'Times New Roman',serif;font-weight:700;letter-spacing:.08em;line-height:1}
 *{min-width:0}
 body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#f6f7f9;color:#0a0a0a;overflow-x:clip}
 @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
@@ -27,16 +28,7 @@ body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#f6f7f9;col
 <!-- Header -->
 <header class="sticky top-0 z-30 bg-white border-b border-slate-200">
   <div class="max-w-6xl mx-auto px-4 h-16 flex items-center gap-4">
-    <a href="#" class="shrink-0 rounded-2xl transition hover:scale-105" aria-label="Jone home" title="Jone: job done">
-      <svg class="h-11 w-11 block" viewBox="0 0 48 48" aria-hidden="true">
-        <rect width="48" height="48" rx="14" fill="#0a0a0a"/>
-        <path d="M30.5 13.5V10h4v7.2" fill="#3b82f6"/>
-        <path d="M8.5 23.5 24 10.5l15.5 13" fill="none" stroke="#2563eb" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M13.5 22v14.5a2 2 0 0 0 2 2h17a2 2 0 0 0 2-2V22" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="m18.5 29.5 4 4 7.5-8.5" fill="none" stroke="#2563eb" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="39" cy="9" r="1.6" fill="#bfdbfe"/><path d="M39 3.8v2.2M39 12v2.2M33.8 9h2.2M42 9h2.2" stroke="#bfdbfe" stroke-width="1.4" stroke-linecap="round"/>
-      </svg>
-    </a>
+    <a href="#" class="shrink-0 wordmark text-[26px] text-navy-900 hover:text-amber-600 transition-colors" aria-label="Jone home" title="Jone: job done">JONE</a>
     <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 ml-6">
       <a href="#how" class="hover:text-navy-800">How it works</a>
       <a href="#results" class="hover:text-navy-800">Browse trades</a>
@@ -170,7 +162,7 @@ body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#f6f7f9;col
 
 <footer class="bg-navy-950 text-navy-200 text-sm">
   <div class="max-w-6xl mx-auto px-4 py-8 flex flex-wrap gap-4 justify-between">
-    <span class="font-bold text-white">Jone</span>
+    <span class="wordmark text-lg text-white">JONE</span>
     <span>Prototype. Profiles marked “Sample” are fictional; pros who join are real people. Bookings are not sent yet.</span>
   </div>
 </footer>
@@ -188,7 +180,7 @@ body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#f6f7f9;col
   <div class="min-h-full grid place-items-center p-4">
     <form id="gateForm" class="pop-in w-full max-w-[420px] bg-white rounded-xl ring-1 ring-black/5 shadow-[0_30px_60px_-15px_rgba(0,0,0,.5)]" novalidate>
       <div class="p-6 sm:p-7">
-        <div class="flex items-center gap-2"><svg class="h-7 w-7 block" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#0a0a0a"/><path d="M8.5 23.5 24 10.5l15.5 13" fill="none" stroke="#2563eb" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.5 22v14.5a2 2 0 0 0 2 2h17a2 2 0 0 0 2-2V22" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="m18.5 29.5 4 4 7.5-8.5" fill="none" stroke="#2563eb" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="text-[15px] font-extrabold tracking-tight text-navy-900">Jone</span></div>
+        <p class="wordmark text-xl text-navy-900">JONE</p>
         <h2 id="gateTitle" class="mt-6 text-[22px] leading-tight font-bold tracking-tight text-navy-900">What needs fixing, and where?</h2>
         <p class="mt-1.5 text-[15px] text-slate-500">We’ll show you tradespeople nearby who can do it.</p>
         <div class="mt-6 space-y-4">
