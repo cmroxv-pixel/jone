@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jone trade marketplace</title>
-<meta name="claude:search" content="A prototype marketplace for booking local home repair tradespeople, similar to TaskRabbit or Checkatrade. Type a household problem in plain English and a keyword engine picks the right trade, then ranks nearby plumbers, electricians, gardeners, carpenters, handymen and roofers by skill match, distance and availability. Clean white design with deep teal and coral accents, filter controls, worker cards and a booking dialog with time slots and a cost estimate.">
+<meta name="claude:search" content="A prototype marketplace for booking local home repair tradespeople, similar to TaskRabbit or Checkatrade. Type a household problem in plain English and a keyword engine picks the right trade, then ranks nearby plumbers, electricians, gardeners, carpenters, handymen, roofers and mechanics by skill match, distance and availability. Clean white design with deep teal and coral accents, filter controls, worker cards and a booking dialog with time slots and a cost estimate.">
 <link rel="stylesheet" href="styles.css">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -185,6 +185,7 @@ const P={
   leaf:'<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
   hammer:'<path d="m15 12-8.5 8.5a2.12 2.12 0 0 1-3-3L12 9"/><path d="M17.64 15 22 10.64"/><path d="m20.91 11.7-1.25-1.25c-.6-.6-.93-1.4-.93-2.25v-.86L16.01 4.6a5.56 5.56 0 0 0-3.94-1.64H9l.92.82A6.18 6.18 0 0 1 12 8.4v1.56l2 2h2.47l2.26 1.91"/>',
   toolbox:'<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M2 13h20"/><path d="M10 13v2h4v-2"/>',
+  car:'<path d="M5 17H3v-4l2-5h14l2 5v4h-2"/><path d="M3 13h18"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M9.5 17h5"/>',
   roof:'<path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/>',
   grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
   pin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
@@ -209,7 +210,8 @@ const TRADES={
   Gardener:{icon:'leaf',soft:'bg-emerald-100 text-emerald-800',solid:'bg-emerald-600'},
   Carpenter:{icon:'hammer',soft:'bg-orange-100 text-orange-800',solid:'bg-orange-600'},
   Handyman:{icon:'toolbox',soft:'bg-violet-100 text-violet-800',solid:'bg-violet-600'},
-  Roofer:{icon:'roof',soft:'bg-rose-100 text-rose-800',solid:'bg-rose-600'}
+  Roofer:{icon:'roof',soft:'bg-rose-100 text-rose-800',solid:'bg-rose-600'},
+  Mechanic:{icon:'car',soft:'bg-indigo-100 text-indigo-800',solid:'bg-indigo-600'}
 };
 
 /* ---------- Keyword rules: problem -> skill -> trade ---------- */
@@ -218,7 +220,7 @@ const RULES=[
   ['Plumber','Leak repair',1.5,['leak','leaking','leaky','burst pipe','pipe','water damage']],
   ['Plumber','Blocked drains',1,['blocked','blockage','clog','clogged','drain','unblock','plughole','sink']],
   ['Plumber','Toilet repair',1,['toilet','loo','cistern','flush','wc']],
-  ['Plumber','Boiler & heating',2,['boiler','radiator','heating','hot water','thermostat','combi']],
+  ['Plumber','Boiler & heating',2,['boiler','boiler service','boiler servicing','radiator','heating','hot water','thermostat','combi']],
   ['Plumber','Shower & bath',2,['shower','bath','bathroom']],
   ['Electrician','Fuse box & RCD',1.5,['fuse','fuse box','fusebox','tripping','trip switch','rcd','breaker','consumer unit','trips']],
   ['Electrician','Sockets & switches',1,['socket','switch','plug','outlet','usb socket']],
@@ -243,9 +245,14 @@ const RULES=[
   ['Roofer','Gutters & downpipes',1.5,['gutter','guttering','downpipe','fascia']],
   ['Roofer','Tiles & slates',2,['slate','slipped tile','slipped tiles','roof tile','roof tiles','ridge tile']],
   ['Roofer','Chimney & flashing',3,['chimney','flashing','lead flashing']],
-  ['Roofer','Flat roofs',4,['flat roof','felt','epdm']]
+  ['Roofer','Flat roofs',4,['flat roof','felt','epdm']],
+  ['Mechanic','Servicing & MOT',2,['car service','service','servicing','mot','oil change','service my car']],
+  ['Mechanic','Brakes & tyres',2,['brake','brakes','squeaky brakes','brake pads','tyre','tyres','tire','tires','puncture','flat tyre']],
+  ['Mechanic','Battery & starting',1,['car battery','flat battery','battery','jump start','wont start','won t start','starter motor','alternator']],
+  ['Mechanic','Engine diagnostics',2,['engine','warning light','engine light','check engine','diagnostic','diagnostics','overheating','car','van','oil leak','exhaust']],
+  ['Mechanic','Clutch & gearbox',4,['clutch','gearbox','gears','transmission']]
 ].map(([trade,skill,hrs,kw,w])=>({trade,skill,hrs,w:w||1,kw:kw.map(k=>({k,re:new RegExp('\\b'+k.replace(/ /g,'\\s+')+'(s|es|ing|ed|y)?\\b'),multi:k.includes(' ')}))}));
-const ALIASES={Plumber:['plumber','plumbing'],Electrician:['electrician','sparky','electrics'],Gardener:['gardener','gardening','landscaper'],Carpenter:['carpenter','joiner','carpentry'],Handyman:['handyman','handy man'],Roofer:['roofer','roofing']};
+const ALIASES={Plumber:['plumber','plumbing'],Electrician:['electrician','sparky','electrics'],Gardener:['gardener','gardening','landscaper'],Carpenter:['carpenter','joiner','carpentry'],Handyman:['handyman','handy man'],Roofer:['roofer','roofing'],Mechanic:['mechanic','mobile mechanic','garage']};
 const STOP=new Set(['ledge','point','pocket','water','house','about','there','their','which','after','under','fight','right','night','tight','sight','might','eight','float','flood','plant','great','flight','could','would','light']);
 
 function osa(a,b){
@@ -320,14 +327,16 @@ const WORKERS=[
   W(12,'Ruth Campbell','Handyman','Painter and decorator',51.3720,-0.0990,35,20,4.7,132,1,['Painting & decorating','Wall mounting','Odd jobs','Furniture assembly','Doors & frames']),
   W(13,'Owen Price','Roofer','Slate and tile roofs',51.4400,-0.0600,60,75,4.8,88,1,['Roof leak repair','Gutters & downpipes','Tiles & slates','Chimney & flashing']),
   W(14,'Kieran Walsh','Roofer','Flat roof specialist',51.6560,-0.3960,50,60,4.5,41,0,['Flat roofs','Roof leak repair','Gutters & downpipes']),
-  W(15,'Nadia Ferreira','Plumber','Emergency call-outs',51.5560,-0.2800,45,30,4.4,63,0,['Blocked drains','Tap repair','Boiler & heating','Leak repair'],false)
+  W(15,'Nadia Ferreira','Plumber','Emergency call-outs',51.5560,-0.2800,45,30,4.4,63,0,['Blocked drains','Tap repair','Boiler & heating','Leak repair'],false),
+  W(16,'Ben Carter','Mechanic','Mobile mechanic, comes to you',51.4680,-0.1750,50,40,4.8,156,0,['Servicing & MOT','Brakes & tyres','Battery & starting','Engine diagnostics']),
+  W(17,'Zara Ahmed','Mechanic','Diagnostics specialist',51.5090,-0.2900,55,30,4.7,92,1,['Engine diagnostics','Clutch & gearbox','Servicing & MOT','Battery & starting'])
 ];
 
 
 /* ---------- Illustrated portraits ---------- */
 const SKIN=['#f6d3b3','#eac09a','#d39b6a','#b07444','#8a5530','#5e3a22'];
 const HAIR=['#2b1d14','#4a3020','#8a5a2b','#c9a15a','#161616','#a3a3a3','#b5532a'];
-const TC={Plumber:['#e0f2fe','#0284c7'],Electrician:['#fef9c3','#ca8a04'],Gardener:['#d1fae5','#059669'],Carpenter:['#ffedd5','#ea580c'],Handyman:['#ede9fe','#7c3aed'],Roofer:['#ffe4e6','#e11d48']};
+const TC={Plumber:['#e0f2fe','#0284c7'],Electrician:['#fef9c3','#ca8a04'],Gardener:['#d1fae5','#059669'],Carpenter:['#ffedd5','#ea580c'],Handyman:['#ede9fe','#7c3aed'],Roofer:['#ffe4e6','#e11d48'],Mechanic:['#e0e7ff','#4f46e5']};
 const LOOK={
  1:{s:4,h:4,st:'crop',beard:1,bio:'Ran a council maintenance van for years before going solo. Quick, tidy and always brings dust sheets.',jobs:640,since:2019},
  2:{s:2,h:0,st:'long',bio:'Heating engineer for nine years. Talks you through the fix before she starts and sorts the paperwork.',jobs:410,since:2020},
@@ -343,7 +352,9 @@ const LOOK={
  12:{s:0,h:5,st:'bun',glasses:1,bio:'Painter and decorator who also handles the odd jobs that come up along the way.',jobs:360,since:2020},
  13:{s:1,h:2,st:'crop',bio:'Works on slate and tile roofs and sends you photos of the problem before quoting.',jobs:230,since:2021},
  14:{s:0,h:6,st:'short',beard:1,bio:'Flat roof specialist covering north-west London and Hertfordshire.',jobs:120,since:2023},
- 15:{s:2,h:0,st:'curly',bio:'Takes emergency call-outs late into the evening for burst pipes and blocked drains.',jobs:170,since:2023}
+ 15:{s:2,h:0,st:'curly',bio:'Takes emergency call-outs late into the evening for burst pipes and blocked drains.',jobs:170,since:2023},
+ 16:{s:3,h:0,st:'crop',beard:1,bio:'Mobile mechanic who fixes cars on your driveway. Brakes, batteries and servicing without a trip to the garage.',jobs:480,since:2019},
+ 17:{s:1,h:4,st:'long',bio:'Plugs in her diagnostic kit first, so you know exactly what the warning light means before paying for parts.',jobs:210,since:2022}
 };
 WORKERS.forEach(w=>{const L=LOOK[w.id];Object.assign(w,{sample:true,hid:w.id,look:L,bio:L.bio,jobs:L.jobs,since:L.since})});
 let faceN=0;
@@ -416,7 +427,7 @@ function compute(){
 }
 
 /* ---------- Rendering ---------- */
-const PILLS=['leaking kitchen tap','tripping fuse box','broken fence panel','overgrown hedge','blocked shower drain','slipped roof tiles','flatpack wardrobe','radaitor not warming up'];
+const PILLS=['leaking kitchen tap','tripping fuse box','broken fence panel','overgrown hedge','blocked shower drain','slipped roof tiles','flatpack wardrobe','car battery flat','radaitor not warming up'];
 $('#pills').innerHTML=PILLS.map(p=>`<button type="button" data-pill="${esc(p)}" class="px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 ring-1 ring-white/15 text-sm font-medium text-white transition">${esc(p)}</button>`).join('');
 $('#area').innerHTML=AREAS.map((a,i)=>`<option value="${i}">${a.name}</option>`).join('');
 

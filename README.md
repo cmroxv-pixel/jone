@@ -1,6 +1,6 @@
 # Jone
 
-Jone ("job done") helps people find a local tradesperson. Type a household problem in plain English, such as "leaking kitchen tap", and Jone works out which trade you need. It then ranks nearby plumbers, electricians, gardeners, carpenters, handymen and roofers by skill match, distance and availability, and lets you book a time slot.
+Jone ("job done") helps people find a local tradesperson. Type a household problem in plain English, such as "leaking kitchen tap", and Jone works out which trade you need. It then ranks nearby plumbers, electricians, gardeners, carpenters, handymen, roofers and mechanics by skill match, distance and availability, and lets you book a time slot.
 
 This is a static site: plain HTML, vanilla JavaScript and a prebuilt Tailwind stylesheet. It has no build step and no dependencies.
 
