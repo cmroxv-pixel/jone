@@ -1200,13 +1200,20 @@ function openAuth(kind){
     </div>
     <div class="mt-6 space-y-4">
       <div><label for="aemail" class="block text-[13px] font-medium text-slate-700">Email</label><input id="aemail" type="email" autocomplete="email" class="${inp}"></div>
-      <div><label for="apass" class="block text-[13px] font-medium text-slate-700">Password</label><input id="apass" type="password" autocomplete="${up?'new-password':'current-password'}" class="${inp}">${up?'<p class="mt-1 text-xs text-slate-500">At least 8 characters.</p>':''}</div>
+      <div><label for="apass" class="block text-[13px] font-medium text-slate-700">Password</label><div class="relative"><input id="apass" type="password" autocomplete="${up?'new-password':'current-password'}" class="${inp} pr-12"><button type="button" id="aeye" aria-label="Show password" aria-pressed="false" aria-controls="apass" class="absolute right-1 top-1/2 -translate-y-1/2 mt-[3px] h-9 w-10 grid place-items-center rounded text-slate-500 hover:text-navy-900"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path data-slash d="M4 4l16 16" class="hidden"/></svg></button></div>${up?'<p class="mt-1 text-xs text-slate-500">At least 8 characters.</p>':''}</div>
     </div>
     <p id="aerr" role="alert" class="mt-3 min-h-5 text-[13px] font-medium text-amber-700"></p>
     <button id="ago" class="mt-1 w-full h-11 rounded-md bg-navy-900 hover:bg-navy-700 text-white text-[15px] font-semibold transition-colors disabled:opacity-60">${up?'Create account':'Log in'}</button>
     <p class="mt-4 text-center text-[13px] text-slate-500">${up?'Already listed?':'New to Jone?'} <button type="button" id="aswap" class="font-semibold text-amber-600 underline underline-offset-2">${up?'Log in':'Create an account'}</button></p>
   </form>`;
   $('#aswap').addEventListener('click',()=>openAuth(up?'login':'signup'));
+  $('#aeye').addEventListener('click',()=>{
+    const f=$('#apass'),show=f.type==='password',btn=$('#aeye');
+    f.type=show?'text':'password';
+    btn.setAttribute('aria-pressed',String(show));btn.setAttribute('aria-label',show?'Hide password':'Show password');
+    btn.querySelector('[data-slash]').classList.toggle('hidden',!show);
+    const end=f.value.length;f.focus();f.setSelectionRange(end,end);
+  });
   $('#aform').addEventListener('submit',async e=>{
     e.preventDefault();
     const email=$('#aemail').value.trim(),password=$('#apass').value,err=$('#aerr'),btn=$('#ago');
