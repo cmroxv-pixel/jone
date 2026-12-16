@@ -981,7 +981,7 @@ document.addEventListener('keydown',e=>{
 
 
 /* ---------- Real pros: shared database ---------- */
-let sb=null,SB_URL='',session=null,me=null,isOwner=false,dbState='loading';
+let sb=null,SB_URL='',SB_KEY='',googleOn=false,session=null,me=null,isOwner=false,dbState='loading';
 let rawPros=[],realPros=[],pf=null;
 const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 const STYLES=[['short','Short'],['crop','Cropped'],['long','Long'],['bun','Bun'],['curly','Curly'],['bald','Shaved']];
@@ -1199,9 +1199,9 @@ function openAuth(kind,note){
       <p class="mt-1 text-[15px] text-slate-500">${up?'Create an account, then fill in your listing. It’s free.':'Welcome back. Log in to edit or remove your listing.'}</p></div>
       <button type="button" data-close class="h-10 w-10 -mr-2 -mt-1 grid place-items-center rounded-xl text-slate-500 hover:bg-slate-100" aria-label="Close">${ic('x','h-5 w-5',2.4)}</button>
     </div>
-    <button type="button" id="agoogle" class="mt-6 w-full h-11 rounded-md border border-slate-300 bg-white hover:bg-slate-50 text-[15px] font-semibold text-navy-900 inline-flex items-center justify-center gap-2.5 transition-colors disabled:opacity-60"><svg class="h-[18px] w-[18px]" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continue with Google</button>
-    <div class="mt-5 flex items-center gap-3 text-xs text-slate-400"><span class="h-px flex-1 bg-slate-200"></span>or use your email<span class="h-px flex-1 bg-slate-200"></span></div>
-    <div class="mt-4 space-y-4">
+    ${googleOn?`<button type="button" id="agoogle" class="mt-6 w-full h-11 rounded-md border border-slate-300 bg-white hover:bg-slate-50 text-[15px] font-semibold text-navy-900 inline-flex items-center justify-center gap-2.5 transition-colors disabled:opacity-60"><svg class="h-[18px] w-[18px]" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continue with Google</button>
+    <div class="mt-5 flex items-center gap-3 text-xs text-slate-400"><span class="h-px flex-1 bg-slate-200"></span>or use your email<span class="h-px flex-1 bg-slate-200"></span></div>`:''}
+    <div class="${googleOn?'mt-4':'mt-6'} space-y-4">
       <div><label for="aemail" class="block text-[13px] font-medium text-slate-700">Email</label><input id="aemail" type="email" autocomplete="email" class="${inp}"></div>
       <div><label for="apass" class="block text-[13px] font-medium text-slate-700">Password</label><div class="relative"><input id="apass" type="password" autocomplete="${up?'new-password':'current-password'}" class="${inp} pr-12"><button type="button" id="aeye" aria-label="Show password" aria-pressed="false" aria-controls="apass" class="absolute right-1 top-1/2 -translate-y-1/2 mt-[3px] h-9 w-10 grid place-items-center rounded text-slate-500 hover:text-navy-900"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path data-slash d="M4 4l16 16" class="hidden"/></svg></button></div>${up?'<p class="mt-1 text-xs text-slate-500">At least 8 characters.</p>':''}</div>
     </div>
@@ -1211,7 +1211,7 @@ function openAuth(kind,note){
   </form>`;
   $('#aswap').addEventListener('click',()=>openAuth(up?'login':'signup'));
   if(note)$('#aerr').textContent=note;
-  $('#agoogle').addEventListener('click',async()=>{
+  if(googleOn)$('#agoogle').addEventListener('click',async()=>{
     const btn=$('#agoogle');btn.disabled=true;
     try{
       const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname+'?join=1'}});
@@ -1269,10 +1269,11 @@ updateJoinNote();
     let c={supabaseUrl:'https://ucpbpitxurgspltwsatu.supabase.co',supabaseAnonKey:'sb_publishable_EyrBZX3iv1OssgUkqMUzjA_1MrZGf-Q'};
     try{const r=await fetch('/api/config');if(r.ok){const o=await r.json();if(o.supabaseUrl&&o.supabaseAnonKey)c=o}}catch(err){}
     await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js');
-    SB_URL=c.supabaseUrl;sb=window.supabase.createClient(SB_URL,c.supabaseAnonKey);
+    SB_URL=c.supabaseUrl;SB_KEY=c.supabaseAnonKey;sb=window.supabase.createClient(SB_URL,SB_KEY);
   }catch(err){sb=null;dbState='off';updateJoinNote();return}
   const oauthErr=new URLSearchParams(location.hash.slice(1)).get('error_description')||new URLSearchParams(location.search).get('error_description');
   try{const {data}=await sb.auth.getSession();setSession(data.session)}catch(err){}
+  try{const r=await fetch(SB_URL+'/auth/v1/settings',{headers:{apikey:SB_KEY}});const o=await r.json();googleOn=!!(o&&o.external&&o.external.google===true)}catch(err){}
   sb.auth.onAuthStateChange((_e,s)=>{if((s&&s.user.id)!==me)setSession(s)});
   await loadPros();
   if(JOIN_RETURN){
