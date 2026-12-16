@@ -12,13 +12,13 @@
 <style>
 :root{color-scheme:light}
 *{min-width:0}
-body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#f5f7fb;color:#0f172a;overflow-x:clip}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#f6f7f9;color:#0a0a0a;overflow-x:clip}
 @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
 .card-in{animation:fadeUp .4s cubic-bezier(.2,.7,.3,1) both}
 .pop-in{animation:pop .25s cubic-bezier(.2,.7,.3,1) both}
 .noscroll::-webkit-scrollbar{display:none}.noscroll{scrollbar-width:none}
-:focus-visible{outline:3px solid #ff6b4a;outline-offset:2px}
+:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -29,12 +29,12 @@ body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#f5f7fb;col
   <div class="max-w-6xl mx-auto px-4 h-16 flex items-center gap-4">
     <a href="#" class="shrink-0 rounded-2xl transition hover:scale-105" aria-label="Jone home" title="Jone: job done">
       <svg class="h-11 w-11 block" viewBox="0 0 48 48" aria-hidden="true">
-        <rect width="48" height="48" rx="14" fill="#0b3b38"/>
-        <path d="M30.5 13.5V10h4v7.2" fill="#ff8562"/>
-        <path d="M8.5 23.5 24 10.5l15.5 13" fill="none" stroke="#ff6b4a" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect width="48" height="48" rx="14" fill="#0a0a0a"/>
+        <path d="M30.5 13.5V10h4v7.2" fill="#3b82f6"/>
+        <path d="M8.5 23.5 24 10.5l15.5 13" fill="none" stroke="#2563eb" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
         <path d="M13.5 22v14.5a2 2 0 0 0 2 2h17a2 2 0 0 0 2-2V22" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="m18.5 29.5 4 4 7.5-8.5" fill="none" stroke="#ff6b4a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="39" cy="9" r="1.6" fill="#ffc9b9"/><path d="M39 3.8v2.2M39 12v2.2M33.8 9h2.2M42 9h2.2" stroke="#ffc9b9" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="m18.5 29.5 4 4 7.5-8.5" fill="none" stroke="#2563eb" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="39" cy="9" r="1.6" fill="#bfdbfe"/><path d="M39 3.8v2.2M39 12v2.2M33.8 9h2.2M42 9h2.2" stroke="#bfdbfe" stroke-width="1.4" stroke-linecap="round"/>
       </svg>
     </a>
     <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 ml-6">
@@ -51,14 +51,14 @@ body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#f5f7fb;col
 
 <!-- Hero -->
 <section class="relative bg-navy-900 text-white overflow-hidden">
-  <div class="absolute inset-0 opacity-60" style="background:radial-gradient(60rem 30rem at 85% -10%,#127068 0,transparent 60%),radial-gradient(40rem 20rem at -10% 110%,#0f5c56 0,transparent 60%)"></div>
+  <div class="absolute inset-0 opacity-60" style="background:radial-gradient(60rem 30rem at 85% -10%,#1e3a8a 0,transparent 60%),radial-gradient(40rem 20rem at -10% 110%,#172554 0,transparent 60%)"></div>
   <div class="relative max-w-6xl mx-auto px-4 pt-12 pb-16 md:pt-16 md:pb-20 grid lg:grid-cols-[1.35fr_1fr] gap-10 items-center">
     <div>
       <h1 class="text-[34px] sm:text-5xl font-extrabold leading-[1.05] tracking-tight">Describe the problem.<br><span class="text-amber-400">We'll find the right pro nearby.</span></h1>
       <p class="mt-4 text-navy-100 text-base sm:text-lg max-w-xl">Type what's wrong in your own words. We work out which trade you need, then show vetted local people who can come out soonest.</p>
 
       <form id="locForm" class="mt-7" novalidate>
-        <label for="loc" class="block text-sm font-semibold text-white mb-2"><span class="inline-grid place-items-center h-5 w-5 mr-1.5 rounded-full bg-amber-500 text-navy-950 text-xs font-extrabold">1</span>Where are you?</label>
+        <label for="loc" class="block text-sm font-semibold text-white mb-2"><span class="inline-grid place-items-center h-5 w-5 mr-1.5 rounded-full bg-amber-500 text-white text-xs font-extrabold">1</span>Where are you?</label>
         <div id="locBox" class="bg-white rounded-2xl p-2 flex flex-col sm:flex-row gap-2 shadow-2xl shadow-navy-950/40 transition">
           <div class="relative flex-1">
             <svg class="h-5 w-5 absolute left-3.5 top-1/2 -translate-y-1/2 text-amber-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -70,7 +70,7 @@ body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#f5f7fb;col
         <p id="locMsg" class="mt-2 text-sm text-navy-100" role="status" aria-live="polite">Enter your full postcode so we can find pros who can reach you.</p>
       </form>
 
-      <p class="mt-6 mb-2 text-sm font-semibold text-white"><span class="inline-grid place-items-center h-5 w-5 mr-1.5 rounded-full bg-amber-500 text-navy-950 text-xs font-extrabold">2</span>What’s the problem?</p>
+      <p class="mt-6 mb-2 text-sm font-semibold text-white"><span class="inline-grid place-items-center h-5 w-5 mr-1.5 rounded-full bg-amber-500 text-white text-xs font-extrabold">2</span>What’s the problem?</p>
       <form id="searchForm" class="bg-white rounded-2xl p-2 flex flex-col sm:flex-row gap-2 shadow-2xl shadow-navy-950/40" role="search">
         <label for="q" class="sr-only">Describe your household problem</label>
         <div class="relative flex-1">
@@ -80,7 +80,7 @@ body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#f5f7fb;col
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
           </button>
         </div>
-        <button id="findBtn" class="h-14 px-7 rounded-xl bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-navy-950 font-bold text-base transition">Find help</button>
+        <button id="findBtn" class="h-14 px-7 rounded-xl bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-white font-bold text-base transition">Find help</button>
       </form>
 
       <div class="mt-4">
@@ -101,7 +101,7 @@ body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#f5f7fb;col
         <p class="font-semibold text-white">How we rank your matches</p>
         <div class="mt-5 space-y-4">
           <div class="flex gap-4 items-start">
-            <span class="h-11 w-11 shrink-0 rounded-xl bg-amber-500 text-navy-950 grid place-items-center"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
+            <span class="h-11 w-11 shrink-0 rounded-xl bg-amber-500 text-white grid place-items-center"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
             <div class="flex-1"><div class="flex justify-between text-sm"><b>Skill match</b><span class="text-navy-200">50%</span></div><div class="h-2 mt-2 rounded-full bg-white/10"><div class="h-2 rounded-full bg-amber-400" style="width:50%"></div></div><p class="text-sm text-navy-200 mt-1.5">Has the exact skill your problem needs</p></div>
           </div>
           <div class="flex gap-4 items-start">
@@ -109,8 +109,8 @@ body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#f5f7fb;col
             <div class="flex-1"><div class="flex justify-between text-sm"><b>Proximity</b><span class="text-navy-200">30%</span></div><div class="h-2 mt-2 rounded-full bg-white/10"><div class="h-2 rounded-full bg-white" style="width:30%"></div></div><p class="text-sm text-navy-200 mt-1.5">Closer pros arrive faster and charge less to travel</p></div>
           </div>
           <div class="flex gap-4 items-start">
-            <span class="h-11 w-11 shrink-0 rounded-xl bg-emerald-400 text-navy-950 grid place-items-center"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-            <div class="flex-1"><div class="flex justify-between text-sm"><b>Availability</b><span class="text-navy-200">20%</span></div><div class="h-2 mt-2 rounded-full bg-white/10"><div class="h-2 rounded-full bg-emerald-400" style="width:20%"></div></div><p class="text-sm text-navy-200 mt-1.5">Who can come today, tomorrow or later this week</p></div>
+            <span class="h-11 w-11 shrink-0 rounded-xl bg-blue-400 text-white grid place-items-center"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <div class="flex-1"><div class="flex justify-between text-sm"><b>Availability</b><span class="text-navy-200">20%</span></div><div class="h-2 mt-2 rounded-full bg-white/10"><div class="h-2 rounded-full bg-blue-400" style="width:20%"></div></div><p class="text-sm text-navy-200 mt-1.5">Who can come today, tomorrow or later this week</p></div>
           </div>
         </div>
       </div>
@@ -167,7 +167,7 @@ body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#f5f7fb;col
       <p class="mt-2 text-navy-100 max-w-xl">List yourself on Jone for free. Pick your skills, area and working days, and people nearby who need exactly that will find you.</p>
       <p id="joinNote" class="mt-3 text-sm text-amber-300"></p>
     </div>
-    <button type="button" data-join class="h-12 px-6 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-950 font-bold">Join as a pro, free</button>
+    <button type="button" data-join class="h-12 px-6 rounded-xl bg-amber-500 hover:bg-amber-400 text-white font-bold">Join as a pro, free</button>
   </section>
 </main>
 
@@ -215,13 +215,13 @@ const aOr=t=>(/^[aeiou]/i.test(t)?'an ':'a ')+t.toLowerCase();
 
 /* ---------- Trades ---------- */
 const TRADES={
-  Plumber:{icon:'wrench',soft:'bg-sky-100 text-sky-800',solid:'bg-sky-600'},
-  Electrician:{icon:'zap',soft:'bg-yellow-100 text-yellow-800',solid:'bg-yellow-500'},
-  Gardener:{icon:'leaf',soft:'bg-emerald-100 text-emerald-800',solid:'bg-emerald-600'},
-  Carpenter:{icon:'hammer',soft:'bg-orange-100 text-orange-800',solid:'bg-orange-600'},
-  Handyman:{icon:'toolbox',soft:'bg-violet-100 text-violet-800',solid:'bg-violet-600'},
-  Roofer:{icon:'roof',soft:'bg-rose-100 text-rose-800',solid:'bg-rose-600'},
-  Mechanic:{icon:'car',soft:'bg-indigo-100 text-indigo-800',solid:'bg-indigo-600'}
+  Plumber:{icon:'wrench',soft:'bg-blue-100 text-blue-800',solid:'bg-blue-600'},
+  Electrician:{icon:'zap',soft:'bg-blue-100 text-blue-800',solid:'bg-blue-500'},
+  Gardener:{icon:'leaf',soft:'bg-blue-100 text-blue-800',solid:'bg-blue-600'},
+  Carpenter:{icon:'hammer',soft:'bg-blue-100 text-blue-800',solid:'bg-blue-600'},
+  Handyman:{icon:'toolbox',soft:'bg-blue-100 text-blue-800',solid:'bg-blue-600'},
+  Roofer:{icon:'roof',soft:'bg-blue-100 text-blue-800',solid:'bg-blue-600'},
+  Mechanic:{icon:'car',soft:'bg-blue-100 text-blue-800',solid:'bg-blue-600'}
 };
 
 /* ---------- Keyword rules: problem -> skill -> trade ---------- */
@@ -346,7 +346,7 @@ const WORKERS=[
 /* ---------- Illustrated portraits ---------- */
 const SKIN=['#f6d3b3','#eac09a','#d39b6a','#b07444','#8a5530','#5e3a22'];
 const HAIR=['#2b1d14','#4a3020','#8a5a2b','#c9a15a','#161616','#a3a3a3','#b5532a'];
-const TC={Plumber:['#e0f2fe','#0284c7'],Electrician:['#fef9c3','#ca8a04'],Gardener:['#d1fae5','#059669'],Carpenter:['#ffedd5','#ea580c'],Handyman:['#ede9fe','#7c3aed'],Roofer:['#ffe4e6','#e11d48'],Mechanic:['#e0e7ff','#4f46e5']};
+const TC={Plumber:['#dbeafe','#2563eb'],Electrician:['#dbeafe','#2563eb'],Gardener:['#dbeafe','#2563eb'],Carpenter:['#dbeafe','#2563eb'],Handyman:['#dbeafe','#2563eb'],Roofer:['#dbeafe','#2563eb'],Mechanic:['#dbeafe','#2563eb']};
 const LOOK={
  1:{s:4,h:4,st:'crop',beard:1,bio:'Ran a council maintenance van for years before going solo. Quick, tidy and always brings dust sheets.',jobs:640,since:2019},
  2:{s:2,h:0,st:'long',bio:'Heating engineer for nine years. Talks you through the fix before she starts and sorts the paperwork.',jobs:410,since:2020},
@@ -405,7 +405,7 @@ function miles(a,b){
 const dayDate=n=>{const d=new Date();d.setDate(d.getDate()+n);return d};
 const weekday=n=>dayDate(n).toLocaleDateString('en-GB',{weekday:'long'});
 function avail(n){
-  if(n===0)return {t:'Available Today',c:'bg-emerald-50 text-emerald-700 ring-emerald-600/25',d:'bg-emerald-500'};
+  if(n===0)return {t:'Available Today',c:'bg-blue-50 text-blue-700 ring-blue-600/25',d:'bg-blue-500'};
   if(n===1)return {t:'Available Tomorrow',c:'bg-amber-50 text-amber-800 ring-amber-600/25',d:'bg-amber-500'};
   return {t:'Next Available: '+weekday(n),c:'bg-slate-100 text-slate-600 ring-slate-500/20',d:'bg-slate-400'};
 }
@@ -449,12 +449,12 @@ function renderChips(){
   $('#tradeChips').innerHTML=['All',...Object.keys(TRADES)].map(t=>{
     const on=t===active&&!(auto&&t==='All');
     const icon=t==='All'?'grid':TRADES[t].icon;
-    return `<button type="button" data-trade="${t}" aria-pressed="${on}" class="shrink-0 inline-flex items-center gap-2 h-11 px-4 rounded-xl text-sm font-semibold transition ${on?'bg-navy-900 text-white shadow':'bg-white ring-1 ring-slate-200 text-slate-700 hover:ring-navy-300'}">${ic(icon)}${t==='All'?'All trades':t}${on&&auto?'<span class="text-[11px] font-bold bg-amber-400 text-navy-950 rounded-md px-1.5 py-0.5">Auto</span>':''}</button>`;
+    return `<button type="button" data-trade="${t}" aria-pressed="${on}" class="shrink-0 inline-flex items-center gap-2 h-11 px-4 rounded-xl text-sm font-semibold transition ${on?'bg-navy-900 text-white shadow':'bg-white ring-1 ring-slate-200 text-slate-700 hover:ring-navy-300'}">${ic(icon)}${t==='All'?'All trades':t}${on&&auto?'<span class="text-[11px] font-bold bg-amber-400 text-white rounded-md px-1.5 py-0.5">Auto</span>':''}</button>`;
   }).join('');
   $('#radius').innerHTML=[1,5,10,25,0].map(r=>`<button type="button" data-radius="${r}" aria-pressed="${state.radius===r}" class="h-9 px-3 rounded-lg text-sm font-semibold transition ${state.radius===r?'bg-navy-900 text-white shadow':'text-slate-600 hover:text-navy-900'}">${r?r+' mi':'Any'}</button>`).join('');
   const tg=$('#today');
   tg.setAttribute('aria-checked',state.today);
-  tg.className=`relative h-7 w-12 rounded-full transition-colors ${state.today?'bg-emerald-500':'bg-slate-300'}`;
+  tg.className=`relative h-7 w-12 rounded-full transition-colors ${state.today?'bg-blue-500':'bg-slate-300'}`;
   tg.firstElementChild.style.transform=state.today?'translateX(20px)':'none';
 }
 
@@ -462,7 +462,7 @@ function renderDetect(){
   const an=state.an,el=$('#detect');
   if(!an||!an.ok){el.classList.add('hidden');el.innerHTML='';return}
   const T=TRADES[an.trade];
-  const confC=an.ai?'bg-violet-100 text-violet-800':an.conf==='Strong match'?'bg-emerald-100 text-emerald-800':an.conf==='Good match'?'bg-sky-100 text-sky-800':'bg-amber-100 text-amber-900';
+  const confC=an.ai?'bg-blue-100 text-blue-800':an.conf==='Strong match'?'bg-blue-100 text-blue-800':an.conf==='Good match'?'bg-blue-100 text-blue-800':'bg-amber-100 text-amber-900';
   el.classList.remove('hidden');
   el.innerHTML=`<div class="card-in bg-white rounded-2xl border border-slate-200 shadow-lg shadow-navy-900/5 p-4 sm:p-5 flex flex-col sm:flex-row gap-4 sm:items-center">
     <span class="h-14 w-14 shrink-0 rounded-2xl ${T.soft} grid place-items-center">${ic(T.icon,'h-7 w-7')}</span>
@@ -470,10 +470,10 @@ function renderDetect(){
       <div class="flex flex-wrap items-center gap-2">
         <p class="text-lg font-bold text-navy-900">Looks like a job for ${aOr(an.trade)}</p>
         <span class="text-xs font-bold rounded-full px-2.5 py-1 ${confC}">${an.ai?ic('spark','h-3 w-3 inline -mt-0.5 mr-0.5',2.6)+'AI match':an.conf}</span>
-        ${an.ai&&an.ai.urgency!=='flexible'?`<span class="text-xs font-bold rounded-full px-2.5 py-1 ${an.ai.urgency==='emergency'?'bg-rose-100 text-rose-800':'bg-amber-100 text-amber-900'}">${an.ai.urgency==='emergency'?'Urgent':'Needs doing soon'}</span>`:''}
+        ${an.ai&&an.ai.urgency!=='flexible'?`<span class="text-xs font-bold rounded-full px-2.5 py-1 ${an.ai.urgency==='emergency'?'bg-blue-100 text-blue-800':'bg-amber-100 text-amber-900'}">${an.ai.urgency==='emergency'?'Urgent':'Needs doing soon'}</span>`:''}
       </div>
       ${an.ai&&an.ai.summary?`<p class="text-sm text-slate-700 mt-1 font-medium">${esc(an.ai.summary)}</p>`:''}
-      ${state.aiBusy?`<p class="text-xs text-violet-700 font-semibold mt-1 animate-pulse">${ic('spark','h-3 w-3 inline -mt-0.5 mr-1',2.6)}AI is checking for the best person…</p>`:''}
+      ${state.aiBusy?`<p class="text-xs text-blue-700 font-semibold mt-1 animate-pulse">${ic('spark','h-3 w-3 inline -mt-0.5 mr-1',2.6)}AI is checking for the best person…</p>`:''}
       <p class="text-sm text-slate-500 mt-0.5">From “${esc(an.text)}”${an.fixes.length?` · read ${an.fixes.map(f=>`“${esc(f.from)}” as “${esc(f.to)}”`).join(', ')}`:''}</p>
       <div class="mt-2.5 flex flex-wrap gap-1.5">${an.skills.length?an.skills.map(s=>`<span class="inline-flex items-center gap-1 text-xs font-semibold rounded-lg bg-amber-100 text-amber-900 px-2 py-1">${ic('check','h-3.5 w-3.5',2.8)}${esc(s.skill)}</span>`).join(''):`<span class="text-xs text-slate-500">Showing every ${an.trade.toLowerCase()} near you</span>`}</div>
     </div>
@@ -499,16 +499,16 @@ function card(w,i,showMatch){
         <span class="absolute -bottom-1 -right-1 h-6 w-6 rounded-full ${T.solid} text-white grid place-items-center ring-2 ring-white">${ic(T.icon,'h-3.5 w-3.5',2.5)}</span>
       </div>
       <div class="flex-1">
-        <div class="flex items-center gap-1.5"><h3 class="font-bold text-navy-900 truncate">${esc(w.name)}</h3>${w.verified?`<span class="text-sky-600 shrink-0" title="ID-checked and insured">${ic('shield','h-4 w-4',2.4)}</span>`:w.real?'<span class="shrink-0 text-[11px] font-semibold text-slate-500 bg-slate-100 rounded px-1.5 py-0.5">Unverified</span>':''}</div>
+        <div class="flex items-center gap-1.5"><h3 class="font-bold text-navy-900 truncate">${esc(w.name)}</h3>${w.verified?`<span class="text-blue-600 shrink-0" title="ID-checked and insured">${ic('shield','h-4 w-4',2.4)}</span>`:w.real?'<span class="shrink-0 text-[11px] font-semibold text-slate-500 bg-slate-100 rounded px-1.5 py-0.5">Unverified</span>':''}</div>
         <p class="text-sm text-slate-500 truncate">${w.trade}${w.tag&&w.tag!==w.trade?' · '+esc(w.tag):''}</p>
         <div class="flex items-center gap-1.5 mt-1">${w.rating==null?'<span class="text-xs font-bold text-amber-900 bg-amber-100 rounded-full px-2 py-0.5">New on Jone</span><span class="text-xs text-slate-500">No reviews yet</span>':`${stars(w.rating)}<span class="text-sm font-bold text-slate-800">${w.rating.toFixed(1)}</span><span class="text-xs text-slate-500">(${w.reviews} reviews)</span>`}</div>
       </div>
       ${showMatch?`<div class="text-right shrink-0"><div class="text-[11px] text-slate-500">Match</div><div class="text-lg font-extrabold text-navy-800 leading-tight">${w.pct}%</div></div>`:''}
     </div>
-    ${w.aiPick!=null?`<div class="mt-3 rounded-xl bg-violet-50 ring-1 ring-violet-200 px-3 py-2 text-sm text-violet-900"><b class="inline-flex items-center gap-1">${ic('spark','h-3.5 w-3.5',2.6)}${w.aiPick===0?'AI’s top pick':'AI pick #'+(w.aiPick+1)}</b>${w.aiReason?` <span class="text-violet-800">· ${esc(w.aiReason)}</span>`:''}</div>`:''}
+    ${w.aiPick!=null?`<div class="mt-3 rounded-xl bg-blue-50 ring-1 ring-blue-200 px-3 py-2 text-sm text-blue-900"><b class="inline-flex items-center gap-1">${ic('spark','h-3.5 w-3.5',2.6)}${w.aiPick===0?'AI’s top pick':'AI pick #'+(w.aiPick+1)}</b>${w.aiReason?` <span class="text-blue-800">· ${esc(w.aiReason)}</span>`:''}</div>`:''}
     <p class="mt-3 text-sm text-slate-600 leading-snug">${esc(w.bio)}</p>
     <p class="mt-1.5 text-xs text-slate-400">${w.real?`Joined ${esc(joinedText(w.joined))} · based in ${esc(w.areaName)}`:`${w.jobs} jobs done · On Jone since ${w.since} · <span class="font-semibold text-slate-500">Sample</span>`}</p>
-    ${w.mine||(isOwner&&w.real)?`<div class="mt-2 flex flex-wrap gap-3 text-xs font-semibold">${w.mine?'<button type="button" data-join class="text-navy-700 underline underline-offset-2">Edit my listing</button>':''}${isOwner&&w.real?`<button type="button" data-verify="${esc(w.docId)}" class="text-sky-700 underline underline-offset-2">${w.verified?'Remove verified badge':'Mark as verified'}</button>`:''}</div>`:''}
+    ${w.mine||(isOwner&&w.real)?`<div class="mt-2 flex flex-wrap gap-3 text-xs font-semibold">${w.mine?'<button type="button" data-join class="text-navy-700 underline underline-offset-2">Edit my listing</button>':''}${isOwner&&w.real?`<button type="button" data-verify="${esc(w.docId)}" class="text-blue-700 underline underline-offset-2">${w.verified?'Remove verified badge':'Mark as verified'}</button>`:''}</div>`:''}
     <div class="mt-3 grid grid-cols-2 gap-2 text-sm">
       <div class="rounded-xl bg-slate-50 px-3 py-2"><div class="text-xs text-slate-500">Hourly rate</div><div class="font-bold text-slate-900">£${w.rate}<span class="font-medium text-slate-500">/hr</span></div></div>
       <div class="rounded-xl bg-slate-50 px-3 py-2"><div class="text-xs text-slate-500">Distance</div><div class="font-bold text-slate-900 flex items-center gap-1">${ic('pin','h-3.5 w-3.5 text-amber-600',2.4)}${w.dist.toFixed(1)} miles away</div></div>
@@ -519,7 +519,7 @@ function card(w,i,showMatch){
       :`<span class="text-xs font-medium rounded-lg bg-slate-100 text-slate-600 px-2 py-1">${esc(s)}</span>`).join('')}</div>
     <div class="mt-auto pt-4 flex items-center justify-between gap-3">
       <p class="text-xs text-slate-500">Call-out <b class="text-slate-800 text-sm">£${w.callout}</b></p>
-      <button type="button" data-book="${w.id}" class="h-11 px-5 rounded-xl bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-navy-950 font-bold text-sm transition">Book now</button>
+      <button type="button" data-book="${w.id}" class="h-11 px-5 rounded-xl bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-white font-bold text-sm transition">Book now</button>
     </div>
   </article>`;
 }
@@ -532,7 +532,7 @@ function emptyBox(icon,title,body,buttons){
     <div class="mt-6 flex flex-wrap justify-center gap-3">${buttons}</div>
   </div>`;
 }
-const btnP='h-11 px-5 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-950 font-bold text-sm transition';
+const btnP='h-11 px-5 rounded-xl bg-amber-500 hover:bg-amber-400 text-white font-bold text-sm transition';
 const btnS='h-11 px-5 rounded-xl bg-white ring-1 ring-slate-300 hover:ring-navy-300 text-navy-900 font-semibold text-sm transition';
 
 function render(){
@@ -657,7 +657,7 @@ const PC_FULL=/^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/i,PC_PART=/^[A-Z]{1,2}\d[A-Z\
 const fmtPC=v=>{v=v.toUpperCase().replace(/\s+/g,'');return v.slice(0,-3)+' '+v.slice(-3)};
 function locMsg(text,kind){
   const m=$('#locMsg');m.textContent=text;
-  m.className='mt-2 text-sm '+(kind==='err'?'text-amber-300 font-semibold':kind==='ok'?'text-emerald-300 font-semibold':'text-navy-100');
+  m.className='mt-2 text-sm '+(kind==='err'?'text-amber-300 font-semibold':kind==='ok'?'text-blue-300 font-semibold':'text-navy-100');
   $('#locBox').classList.toggle('ring-4',kind==='err');$('#locBox').classList.toggle('ring-amber-400',kind==='err');
 }
 function needLoc(){
@@ -767,7 +767,7 @@ function openBooking(id){
         <div><label for="bphone" class="block text-sm font-bold text-navy-900">Mobile number</label><input id="bphone" type="tel" autocomplete="tel" class="mt-2 h-11 w-full rounded-xl border border-slate-300 px-3.5 text-base focus:outline-none focus:ring-2 focus:ring-amber-400"></div>
       </div>
       <div id="bcost" class="rounded-2xl bg-navy-50 ring-1 ring-navy-100 p-4"></div>
-      <p id="berr" class="hidden text-sm font-semibold text-rose-600" role="alert"></p>
+      <p id="berr" class="hidden text-sm font-semibold text-blue-600" role="alert"></p>
     </div>
     <div class="sticky bottom-0 bg-white border-t border-slate-100 px-5 sm:px-6 py-4 flex gap-3">
       <button type="button" data-close class="${btnS} flex-1 sm:flex-none">Cancel</button>
@@ -789,13 +789,13 @@ function renderDays(){
   $('#bdays').innerHTML=bk.days.map(d=>{
     const open=SLOTS.filter((_,i)=>!slotTaken(bk.w,d,i)).length,on=d===bk.day;
     return `<button type="button" data-day="${d}" aria-pressed="${on}" class="shrink-0 w-[84px] rounded-xl px-2 py-2.5 text-center transition ${on?'bg-navy-900 text-white shadow':'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
-      <div class="text-sm font-bold">${dayName(d)}</div><div class="text-xs ${on?'text-navy-200':'text-slate-500'}">${dayDate(d).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</div><div class="text-[11px] mt-0.5 ${on?'text-amber-300':open?'text-emerald-700':'text-slate-400'}">${open?open+' free':'Full'}</div></button>`;
+      <div class="text-sm font-bold">${dayName(d)}</div><div class="text-xs ${on?'text-navy-200':'text-slate-500'}">${dayDate(d).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</div><div class="text-[11px] mt-0.5 ${on?'text-amber-300':open?'text-blue-700':'text-slate-400'}">${open?open+' free':'Full'}</div></button>`;
   }).join('');
 }
 function renderSlots(){
   $('#bslots').innerHTML=SLOTS.map((s,i)=>{
     const taken=slotTaken(bk.w,bk.day,i),on=bk.slot===i;
-    return `<button type="button" data-slot="${i}" ${taken?'disabled':''} aria-pressed="${on}" class="h-11 rounded-xl text-sm font-semibold transition ${taken?'bg-slate-50 text-slate-300 line-through cursor-not-allowed':on?'bg-amber-500 text-navy-950 ring-2 ring-amber-600':'bg-white ring-1 ring-slate-300 text-slate-800 hover:ring-navy-400'}">${s}</button>`;
+    return `<button type="button" data-slot="${i}" ${taken?'disabled':''} aria-pressed="${on}" class="h-11 rounded-xl text-sm font-semibold transition ${taken?'bg-slate-50 text-slate-300 line-through cursor-not-allowed':on?'bg-amber-500 text-white ring-2 ring-amber-600':'bg-white ring-1 ring-slate-300 text-slate-800 hover:ring-navy-400'}">${s}</button>`;
   }).join('');
 }
 function renderCost(){
@@ -832,7 +832,7 @@ $('#modal').addEventListener('submit',e=>{
   const when=`${dayName(bk.day)}, ${dayDate(bk.day).toLocaleDateString('en-GB',{day:'numeric',month:'long'})} at ${SLOTS[bk.slot]}`;
   const low=w.callout+w.rate*bk.hours,high=low+w.rate;
   $('#mp').innerHTML=`<div class="p-6 sm:p-8 text-center">
-    <span class="mx-auto h-16 w-16 rounded-full bg-emerald-100 text-emerald-600 grid place-items-center">${ic('check','h-8 w-8',3)}</span>
+    <span class="mx-auto h-16 w-16 rounded-full bg-blue-100 text-blue-600 grid place-items-center">${ic('check','h-8 w-8',3)}</span>
     <h2 id="mTitle" class="mt-4 text-2xl font-extrabold text-navy-900">Booking request confirmed</h2>
     <p class="mt-1 text-slate-600">Thanks, ${esc(name.split(' ')[0])}. In the live service ${esc(w.name.split(' ')[0])} would confirm by text within 30 minutes.</p>
     <dl class="mt-6 text-left rounded-2xl bg-slate-50 ring-1 ring-slate-200 divide-y divide-slate-200 text-sm">
@@ -950,10 +950,10 @@ function openJoin(){
       <div><p class="${lab}">Days you work</p><div id="pdays" class="mt-3 flex flex-wrap gap-2"></div></div>
       <label class="flex gap-3 items-start text-sm text-slate-700 cursor-pointer"><input id="pconsent" type="checkbox" ${pf.exists?'checked':''} class="mt-0.5 h-5 w-5 accent-amber-500"><span>I’m happy for my name, picture, area, prices and the details above to be shown to everyone who can open this page.</span></label>
       <p class="text-xs text-slate-500 rounded-xl bg-navy-50 p-3">New listings show as “Unverified” until Jone has checked your ID and insurance. Only you and the owner of this page can change or remove your listing.</p>
-      <p id="perr" class="hidden text-sm font-semibold text-rose-600" role="alert"></p>
+      <p id="perr" class="hidden text-sm font-semibold text-blue-600" role="alert"></p>
     </div>
     <div class="sticky bottom-0 bg-white border-t border-slate-100 px-5 sm:px-6 py-4 flex flex-wrap gap-3">
-      ${pf.exists?`<button type="button" id="premove" class="h-11 px-4 rounded-xl text-rose-700 font-semibold text-sm hover:bg-rose-50">Remove my listing</button>`:''}
+      ${pf.exists?`<button type="button" id="premove" class="h-11 px-4 rounded-xl text-blue-700 font-semibold text-sm hover:bg-blue-50">Remove my listing</button>`:''}
       <button type="button" data-close class="${btnS} ml-auto">Cancel</button>
       <button id="psave" class="${btnP}">${pf.exists?'Save changes':'Publish my listing'}</button>
     </div></form>`;
@@ -962,7 +962,7 @@ function openJoin(){
 }
 const chip=(on)=>on?'bg-navy-900 text-white':'bg-slate-100 text-slate-700 hover:bg-slate-200';
 function renderSkills(){
-  $('#pskills').innerHTML=skillsOf(pf.trade).map(s=>`<button type="button" data-skill="${esc(s)}" aria-pressed="${pf.skills.has(s)}" class="inline-flex items-center gap-1.5 h-10 px-3.5 rounded-xl text-sm font-semibold transition ${pf.skills.has(s)?'bg-amber-500 text-navy-950':'bg-slate-100 text-slate-700 hover:bg-slate-200'}">${pf.skills.has(s)?ic('check','h-3.5 w-3.5',3):''}${esc(s)}</button>`).join('');
+  $('#pskills').innerHTML=skillsOf(pf.trade).map(s=>`<button type="button" data-skill="${esc(s)}" aria-pressed="${pf.skills.has(s)}" class="inline-flex items-center gap-1.5 h-10 px-3.5 rounded-xl text-sm font-semibold transition ${pf.skills.has(s)?'bg-amber-500 text-white':'bg-slate-100 text-slate-700 hover:bg-slate-200'}">${pf.skills.has(s)?ic('check','h-3.5 w-3.5',3):''}${esc(s)}</button>`).join('');
 }
 function renderDaysPick(){
   $('#pdays').innerHTML=DAYS.map((d,i)=>`<button type="button" data-dayi="${i}" aria-pressed="${pf.days[i]}" class="h-10 w-14 rounded-xl text-sm font-semibold transition ${chip(pf.days[i])}">${d}</button>`).join('');
@@ -970,8 +970,8 @@ function renderDaysPick(){
 function renderBuilder(){
   const L=pf.look,b=$('#pbuilder');
   b.classList.toggle('opacity-40',!!pf.photo);
-  b.querySelectorAll('[data-skin]').forEach(x=>x.style.setProperty('--tw-ring-color',+x.dataset.skin===L.s?'#ff6b4a':'transparent'));
-  b.querySelectorAll('[data-hair]').forEach(x=>x.style.setProperty('--tw-ring-color',+x.dataset.hair===L.h?'#ff6b4a':'transparent'));
+  b.querySelectorAll('[data-skin]').forEach(x=>x.style.setProperty('--tw-ring-color',+x.dataset.skin===L.s?'#2563eb':'transparent'));
+  b.querySelectorAll('[data-hair]').forEach(x=>x.style.setProperty('--tw-ring-color',+x.dataset.hair===L.h?'#2563eb':'transparent'));
   b.querySelectorAll('[data-st]').forEach(x=>{x.textContent=STYLES.find(s=>s[0]===x.dataset.st)[1];x.className='h-9 px-3 rounded-lg font-semibold '+chip(x.dataset.st===L.st)});
   b.querySelector('[data-beard]').className='h-9 px-3 rounded-lg font-semibold '+chip(L.beard);
   b.querySelector('[data-glasses]').className='h-9 px-3 rounded-lg font-semibold '+chip(L.glasses);
@@ -1025,7 +1025,7 @@ async function savePro(){
     await db.doc('pros/'+me).set(data);
     const area=AREAS[data.area].name;
     $('#mp').innerHTML=`<div class="p-6 sm:p-8 text-center">
-      <div class="mx-auto h-24 w-24 rounded-full overflow-hidden ring-4 ring-emerald-100">${avatar({id:'done',name,trade:pf.trade,look:pf.look,photo:pf.photo?'/_blob/'+pf.photo:null},96)}</div>
+      <div class="mx-auto h-24 w-24 rounded-full overflow-hidden ring-4 ring-blue-100">${avatar({id:'done',name,trade:pf.trade,look:pf.look,photo:pf.photo?'/_blob/'+pf.photo:null},96)}</div>
       <h2 id="mTitle" class="mt-4 text-2xl font-extrabold text-navy-900">${pf.exists?'Listing updated':'You’re on Jone'}</h2>
       <p class="mt-2 text-slate-600"></p>
       <button type="button" id="pseeMe" class="${btnP} mt-6 w-full">See my listing</button></div>`;
