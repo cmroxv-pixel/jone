@@ -1243,8 +1243,10 @@ updateJoinNote();
 (async()=>{
   try{
     if(location.protocol==='file:')throw 0;
-    const r=await fetch('/api/config');if(!r.ok)throw 0;
-    const c=await r.json();if(!c.supabaseUrl||!c.supabaseAnonKey)throw 0;
+    // Public Supabase settings (safe to share: access is limited by the database rules).
+    // Vercel's SUPABASE_URL / SUPABASE_ANON_KEY variables override these if set.
+    let c={supabaseUrl:'https://ucpbpitxurgspltwsatu.supabase.co',supabaseAnonKey:'sb_publishable_EyrBZX3iv1OssgUkqMUzjA_1MrZGf-Q'};
+    try{const r=await fetch('/api/config');if(r.ok){const o=await r.json();if(o.supabaseUrl&&o.supabaseAnonKey)c=o}}catch(err){}
     await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js');
     SB_URL=c.supabaseUrl;sb=window.supabase.createClient(SB_URL,c.supabaseAnonKey);
   }catch(err){sb=null;dbState='off';updateJoinNote();return}

@@ -27,8 +27,7 @@ Tradespeople create an account with their email and a password, then publish, ed
 1. Create a free project at https://supabase.com.
 2. Open **SQL Editor → New query**, paste everything from `supabase-setup.sql`, and press **Run**.
 3. Go to **Authentication → Sign In / Providers → Email** and turn off **Confirm email**. Supabase's built-in email only sends a handful of emails an hour, so sign-ups would get stuck without this.
-4. In **Project Settings → API**, copy the **Project URL** and the **anon public** key.
-5. In Vercel, open **Settings → Environment Variables** and add `SUPABASE_URL` and `SUPABASE_ANON_KEY` with those values, then redeploy.
+4. The site is already pointed at the Jone Supabase project (see `supabaseUrl` in `index.html`). To use a different project, add `SUPABASE_URL` and `SUPABASE_ANON_KEY` in Vercel's **Settings → Environment Variables** and redeploy.
 
 To give someone the Verified badge, open **Table Editor → pros** in Supabase and tick `verified` on their row. Pros can't do this themselves.
 
