@@ -936,14 +936,16 @@ function closeModal(){
 }
 $('#modal').addEventListener('click',e=>{
   if(e.target.closest('[data-close]')){closeModal();return}
+  if(mode==='auth')return;
   if(mode==='pro'){proClick(e);return}
   const d=e.target.closest('[data-day]');if(d){bk.day=+d.dataset.day;bk.slot=null;renderDays();renderSlots();return}
   const s=e.target.closest('[data-slot]');if(s&&!s.disabled){bk.slot=+s.dataset.slot;renderSlots();$('#berr').classList.add('hidden')}
 });
-$('#modal').addEventListener('change',e=>{if(mode==='pro'){proChange(e);return}if(e.target.id==='bhours'){bk.hours=+e.target.value;renderCost()}});
+$('#modal').addEventListener('change',e=>{if(mode==='auth')return;if(mode==='pro'){proChange(e);return}if(e.target.id==='bhours'){bk.hours=+e.target.value;renderCost()}});
 $('#modal').addEventListener('input',e=>{if(mode==='pro'&&e.target.id==='pname')renderPreview()});
 $('#modal').addEventListener('submit',e=>{
   e.preventDefault();
+  if(mode==='auth')return;
   if(mode==='pro'){savePro();return}
   const desc=$('#bdesc').value.trim(),name=$('#bname').value.trim(),phone=$('#bphone').value.replace(/\s/g,'');
   const err=!desc?'Please describe the problem.':bk.slot===null?'Please pick a time slot.':!name?'Please add your name.':!/^\+?\d{10,13}$/.test(phone)?'Please enter a valid mobile number.':'';
@@ -978,8 +980,8 @@ document.addEventListener('keydown',e=>{
 
 
 /* ---------- Real pros: shared database ---------- */
-let db=null,user=null,assets=null,me=null,isOwner=false,dbState='loading';
-let rawPros=[],realPros=[],verifiedSet=new Set(),pf=null;
+let sb=null,SB_URL='',session=null,me=null,isOwner=false,dbState='loading';
+let rawPros=[],realPros=[],pf=null;
 const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 const STYLES=[['short','Short'],['crop','Cropped'],['long','Long'],['bun','Bun'],['curly','Curly'],['bald','Shaved']];
 const skillsOf=t=>RULES.filter(r=>r.trade===t).map(r=>r.skill);
@@ -990,59 +992,59 @@ const todayISO=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.get
 function joinedText(iso){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(iso||'');return m?new Date(+m[1],+m[2]-1,+m[3]).toLocaleDateString('en-GB',{month:'long',year:'numeric'}):'recently'}
 function nextWork(days){const dow=(new Date().getDay()+6)%7;for(let k=0;k<7;k++)if(days[(dow+k)%7])return k;return 99}
 function cleanLook(L){L=L&&typeof L==='object'?L:{};return {s:num(L.s,0,5,1),h:num(L.h,0,6,0),st:STYLES.some(x=>x[0]===L.st)?L.st:'short',beard:L.beard===true,glasses:L.glasses===true}}
-function toWorker(id,d){
+const okPhoto=u=>typeof u==='string'&&!!SB_URL&&u.startsWith(SB_URL+'/storage/v1/object/public/photos/')&&!/["'<>\s]/.test(u)?u:null;
+function toWorker(d){
   if(!d||typeof d!=='object'||!TRADES[d.trade]||typeof d.name!=='string'||!d.name.trim())return null;
-  const a=AREAS[num(d.area,0,AREAS.length-1,0)],hh=strHash(id);
+  const lat=+d.lat,lng=+d.lng;if(!Number.isFinite(lat)||!Number.isFinite(lng))return null;
+  const id=String(d.id),hh=strHash(id);
   const days=DAYS.map((_,i)=>Array.isArray(d.days)?d.days[i]===true:true);
   return {id:'p_'+id,docId:id,hid:hh%100000,real:true,mine:!!me&&id===me,
     name:d.name.trim().slice(0,40),trade:d.trade,tag:String(d.tag||'').slice(0,40),bio:String(d.bio||'').slice(0,180),
     skills:(Array.isArray(d.skills)?d.skills:[]).filter(s=>skillsOf(d.trade).includes(s)),
-    lat:a.lat+((hh%13)-6)/1000,lng:a.lng+(((hh>>>4)%13)-6)/1000,areaName:a.name,
+    lat,lng,areaName:String(d.area_name||'').slice(0,60),
     rate:num(d.rate,10,300,40),callout:num(d.callout,0,300,30),rating:null,reviews:0,days,next:nextWork(days),
-    verified:verifiedSet.has(id),joined:String(d.joined||''),look:cleanLook(d.look),
-    photo:typeof d.photo==='string'&&/^[A-Za-z0-9_-]{1,100}$/.test(d.photo)?'/_blob/'+d.photo:null};
+    verified:d.verified===true,joined:String(d.joined||''),look:cleanLook(d.look),photo:okPhoto(d.photo_url)};
 }
-function remap(){realPros=rawPros.map(([id,d])=>toWorker(id,d)).filter(Boolean);render();updateJoinNote()}
+function remap(){realPros=rawPros.map(toWorker).filter(Boolean);render();updateJoinNote()}
 function updateJoinNote(){
   const n=realPros.length,el=$('#joinNote');
-  el.textContent=dbState==='off'?(window.claude?'To join, open this page from its claude.ai link while signed in.':'Pro sign-ups open soon.')
+  el.textContent=dbState==='off'?'Pro sign-ups open soon.'
     :dbState==='loading'?'Loading pros who have joined…'
     :dbState==='err'||dbState==='slow'?'Couldn’t load the list of pros right now. Sample profiles are still shown.'
     :n?`${n} real ${n===1?'pro has':'pros have'} joined so far.`:'No real pros yet. Be the first.';
 }
-async function toggleVerify(id){
-  if(!db||!isOwner)return;
-  try{verifiedSet.has(id)?await db.doc('verified/'+id).delete():await db.doc('verified/'+id).set({ok:true})}catch(e){}
-}
+function toggleVerify(){}
 
 /* sign-up form */
 function openJoin(){
   mode='pro';
-  if(!db||!me){
+  if(!sb){
     $('#mp').innerHTML=`<div class="p-6 sm:p-8 text-center">
-      <h2 id="mTitle" class="mt-4 text-xl font-extrabold text-navy-900">${window.claude?'Joining needs a signed-in link':'Pro sign-ups open soon'}</h2>
-      <p class="mt-2 text-slate-600">${window.claude?'Open this page from its claude.ai link while signed in to add your listing.':'We’re getting accounts ready so tradespeople can list themselves. Check back shortly.'}</p>
+      <h2 id="mTitle" class="mt-4 text-xl font-extrabold text-navy-900">${dbState==='loading'?'Just a moment':'Pro sign-ups open soon'}</h2>
+      <p class="mt-2 text-slate-600">${dbState==='loading'?'We’re still connecting. Try again in a few seconds.':'We’re getting accounts ready so tradespeople can list themselves. Check back shortly.'}</p>
       <button type="button" data-close class="${btnP} mt-6 w-full">OK</button></div>`;
     showModal('[data-close]');return;
   }
-  const mine=rawPros.find(([id])=>id===me),d=mine?mine[1]:{};
+  if(!session){openAuth('signup');return}
+  const d=rawPros.find(r=>String(r.id)===me)||{},mine=!!d.id;
   pf={trade:TRADES[d.trade]?d.trade:'Plumber',skills:new Set(Array.isArray(d.skills)?d.skills:[]),
     days:Array.isArray(d.days)?DAYS.map((_,i)=>d.days[i]===true):[true,true,true,true,true,false,false],
-    look:cleanLook(d.look),photo:typeof d.photo==='string'&&/^[A-Za-z0-9_-]{1,100}$/.test(d.photo)?d.photo:null,
+    look:cleanLook(d.look),photo:okPhoto(d.photo_url),area:mine?{name:String(d.area_name||''),lat:+d.lat,lng:+d.lng}:null,
     exists:!!mine,joined:mine&&d.joined?String(d.joined):null,removeArmed:false};
   const inp='mt-2 h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-base focus:outline-none focus:ring-2 focus:ring-amber-400';
   const lab='block text-sm font-bold text-navy-900';
   $('#mp').innerHTML=`<form id="pform" novalidate>
     <div class="sticky top-0 bg-white/95 backdrop-blur z-10 px-5 sm:px-6 pt-5 pb-4 border-b border-slate-100 flex items-start gap-3">
       <div class="flex-1"><h2 id="mTitle" class="text-lg font-extrabold text-navy-900">${pf.exists?'Edit your listing':'Join Jone as a pro'}</h2>
-      <p class="text-sm text-slate-500">Free to list. People nearby who need your skills will see you.</p></div>
+      <p class="text-sm text-slate-500">Free to list. People nearby who need your skills will see you.</p>
+      <p class="mt-1 text-xs text-slate-500">Signed in as <span id="pwho" class="font-semibold text-slate-700"></span> · <button type="button" id="psignout" class="font-semibold text-amber-600 underline underline-offset-2">Sign out</button></p></div>
       <button type="button" data-close class="h-10 w-10 grid place-items-center rounded-xl text-slate-500 hover:bg-slate-100" aria-label="Close">${ic('x','h-5 w-5',2.4)}</button>
     </div>
     <div class="px-5 sm:px-6 py-5 space-y-6">
       <div class="flex items-center gap-4 rounded-2xl bg-slate-50 ring-1 ring-slate-200 p-4">
         <div id="pprev" class="h-20 w-20 shrink-0 rounded-full overflow-hidden ring-2 ring-white shadow"></div>
         <div class="flex-1"><p id="pprevName" class="font-bold text-navy-900 truncate"></p><p id="pprevSub" class="text-sm text-slate-500 truncate"></p>
-          ${assets?`<div class="mt-2 flex flex-wrap gap-2 items-center"><label class="cursor-pointer inline-flex items-center h-9 px-3 rounded-lg bg-white ring-1 ring-slate-300 text-sm font-semibold text-navy-900 hover:ring-navy-300">Upload a photo<input id="pphoto" type="file" accept="image/jpeg,image/png,image/webp" class="sr-only"></label><button type="button" id="pphotoRm" class="${pf.photo?'':'hidden '}text-sm font-semibold text-slate-500 underline">Remove photo</button><span id="pphotoMsg" class="text-xs text-slate-500"></span></div>`:''}
+          ${sb?`<div class="mt-2 flex flex-wrap gap-2 items-center"><label class="cursor-pointer inline-flex items-center h-9 px-3 rounded-lg bg-white ring-1 ring-slate-300 text-sm font-semibold text-navy-900 hover:ring-navy-300">Upload a photo<input id="pphoto" type="file" accept="image/jpeg,image/png,image/webp" class="sr-only"></label><button type="button" id="pphotoRm" class="${pf.photo?'':'hidden '}text-sm font-semibold text-slate-500 underline">Remove photo</button><span id="pphotoMsg" class="text-xs text-slate-500"></span></div>`:''}
         </div>
       </div>
       <div id="pbuilder">
@@ -1062,13 +1064,13 @@ function openJoin(){
       <div><label for="ptag" class="${lab}">Headline <span class="font-normal text-slate-500">(optional)</span></label><input id="ptag" maxlength="40" class="${inp}" placeholder="e.g. Gas Safe registered, 10 years’ experience" value="${esc(d.tag||'')}"></div>
       <div><label for="pbio" class="${lab}">About you</label><textarea id="pbio" maxlength="160" rows="3" class="mt-2 w-full rounded-xl border border-slate-300 px-3.5 py-3 text-base focus:outline-none focus:ring-2 focus:ring-amber-400" placeholder="One or two sentences customers will read on your card">${esc(d.bio||'')}</textarea></div>
       <div class="grid sm:grid-cols-3 gap-4">
-        <div class="sm:col-span-1"><label for="parea" class="${lab}">Based in</label><select id="parea" class="${inp}">${AREAS.map((a,i)=>`<option value="${i}" ${i===num(d.area,0,AREAS.length-1,0)?'selected':''}>${a.name}</option>`).join('')}</select></div>
+        <div class="sm:col-span-1"><label for="ppc" class="${lab}">Your postcode</label><input id="ppc" maxlength="10" autocomplete="postal-code" autocapitalize="characters" spellcheck="false" class="${inp} uppercase placeholder:normal-case" placeholder="${pf.area?'Leave blank to keep':'e.g. SW4 7AA'}"><p class="mt-1 text-xs text-slate-500">${pf.area?'Now showing: '+esc(pf.area.name):'Only your area is shown, never your full postcode.'}</p></div>
         <div><label for="prate" class="${lab}">Hourly rate (£)</label><input id="prate" type="number" inputmode="numeric" min="10" max="300" class="${inp}" value="${d.rate!=null?num(d.rate,10,300,40):''}"></div>
         <div><label for="pcall" class="${lab}">Call-out fee (£)</label><input id="pcall" type="number" inputmode="numeric" min="0" max="300" class="${inp}" value="${d.callout!=null?num(d.callout,0,300,30):''}"></div>
       </div>
       <div><p class="${lab}">Days you work</p><div id="pdays" class="mt-3 flex flex-wrap gap-2"></div></div>
-      <label class="flex gap-3 items-start text-sm text-slate-700 cursor-pointer"><input id="pconsent" type="checkbox" ${pf.exists?'checked':''} class="mt-0.5 h-5 w-5 accent-amber-500"><span>I’m happy for my name, picture, area, prices and the details above to be shown to everyone who can open this page.</span></label>
-      <p class="text-xs text-slate-500 rounded-xl bg-navy-50 p-3">New listings show as “Unverified” until Jone has checked your ID and insurance. Only you and the owner of this page can change or remove your listing.</p>
+      <label class="flex gap-3 items-start text-sm text-slate-700 cursor-pointer"><input id="pconsent" type="checkbox" ${pf.exists?'checked':''} class="mt-0.5 h-5 w-5 accent-amber-500"><span>I’m happy for my name, picture, area, prices and the details above to be shown publicly on Jone.</span></label>
+      <p class="text-xs text-slate-500 rounded-xl bg-navy-50 p-3">New listings show as “Unverified” until Jone has checked your ID and insurance. Only you can change or remove your listing.</p>
       <p id="perr" class="hidden text-sm font-semibold text-blue-600" role="alert"></p>
     </div>
     <div class="sticky bottom-0 bg-white border-t border-slate-100 px-5 sm:px-6 py-4 flex flex-wrap gap-3">
@@ -1077,6 +1079,8 @@ function openJoin(){
       <button id="psave" class="${btnP}">${pf.exists?'Save changes':'Publish my listing'}</button>
     </div></form>`;
   renderSkills();renderDaysPick();renderBuilder();renderPreview();
+  $('#pwho').textContent=session.user.email||'your account';
+  pcAutocomplete($('#ppc'),()=>{});
   showModal('#pname');
 }
 const chip=(on)=>on?'bg-navy-900 text-white':'bg-slate-100 text-slate-700 hover:bg-slate-200';
@@ -1097,13 +1101,14 @@ function renderBuilder(){
 }
 function renderPreview(){
   const name=($('#pname')?.value||'').trim()||'Your name';
-  $('#pprev').innerHTML=avatar({id:'preview',name,trade:pf.trade,look:pf.look,photo:pf.photo?'/_blob/'+pf.photo:null},80);
+  $('#pprev').innerHTML=avatar({id:'preview',name,trade:pf.trade,look:pf.look,photo:pf.photo},80);
   $('#pprevName').textContent=name;
   $('#pprevSub').textContent=pf.trade+(pf.skills.size?' · '+[...pf.skills].join(', '):'');
   const rm=$('#pphotoRm');if(rm)rm.classList.toggle('hidden',!pf.photo);
 }
 function perr(msg){const el=$('#perr');el.textContent=msg;el.classList.toggle('hidden',!msg);if(msg)el.scrollIntoView({block:'nearest'})}
 function proClick(e){
+  if(!pf||!$('#pform'))return;
   const t=e.target.closest('button');if(!t)return;
   const L=pf.look;
   if(t.dataset.skill){pf.skills.has(t.dataset.skill)?pf.skills.delete(t.dataset.skill):pf.skills.add(t.dataset.skill);renderSkills();renderPreview();return}
@@ -1115,10 +1120,12 @@ function proClick(e){
   else if(t.hasAttribute('data-glasses'))L.glasses=!L.glasses;
   else if(t.id==='pphotoRm')pf.photo=null;
   else if(t.id==='premove'){removePro(t);return}
+  else if(t.id==='psignout'){sb.auth.signOut().finally(()=>closeModal());return}
   else return;
   renderBuilder();renderPreview();
 }
 async function proChange(e){
+  if(!pf||!$('#pform'))return;
   if(e.target.id==='ptrade'){pf.trade=e.target.value;pf.skills=new Set();renderSkills();renderPreview();return}
   if(e.target.id==='pphoto'){
     const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
@@ -1126,8 +1133,14 @@ async function proChange(e){
     if(!/^image\/(jpeg|png|webp)$/.test(f.type)){msg.textContent='Please choose a JPEG, PNG or WebP photo.';return}
     if(f.size>8e6){msg.textContent='That photo is over 8 MB. Try a smaller one.';return}
     msg.textContent='Uploading…';
-    try{const r=await assets.upload(f);pf.photo=r.id;msg.textContent='';renderBuilder();renderPreview()}
-    catch(err){msg.textContent=(err&&err.message)||'Upload failed. Try again.'}
+    try{
+      const ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp'}[f.type];
+      const path=`${me}/${Date.now()}.${ext}`;
+      const {error}=await sb.storage.from('photos').upload(path,f,{contentType:f.type,upsert:false});
+      if(error)throw error;
+      pf.photo=sb.storage.from('photos').getPublicUrl(path).data.publicUrl;
+      msg.textContent='';renderBuilder();renderPreview();
+    }catch(err){msg.textContent='Upload failed. Try again.'}
   }
 }
 async function savePro(){
@@ -1136,43 +1149,108 @@ async function savePro(){
     :!(rate>=10&&rate<=300)?'Hourly rate should be between £10 and £300.':!(call>=0&&call<=300)?'Call-out fee should be between £0 and £300.'
     :!pf.days.some(Boolean)?'Pick at least one day you work.':!$('#pconsent').checked?'Please tick the box to agree to your listing being shown.':'';
   if(msg){perr(msg);return}
+  const pcv=$('#ppc').value.trim();
+  if(!pf.area||pcv){const bad=checkPC(pcv);if(bad){perr(bad);$('#ppc').focus();return}}
   perr('');
   const btn=$('#psave');btn.disabled=true;btn.textContent='Saving…';
-  const data={name,trade:pf.trade,tag:$('#ptag').value.trim(),bio:$('#pbio').value.trim(),skills:[...pf.skills],
-    area:+$('#parea').value,rate,callout:call,days:pf.days,look:pf.look,photo:pf.photo||null,joined:pf.joined||todayISO()};
+  let area=pf.area;
+  if(pcv){
+    const r=await lookupPC(pcv);
+    if(r.err){btn.disabled=false;btn.textContent=pf.exists?'Save changes':'Publish my listing';perr(r.err);return}
+    const x=r.result,place=x.admin_ward||x.parish||x.admin_district||'';
+    area={name:(place?place+', ':'')+(x.outcode||x.postcode.split(' ')[0]),lat:Math.round(x.latitude*100)/100,lng:Math.round(x.longitude*100)/100};
+  }
+  const data={id:me,name,trade:pf.trade,tag:$('#ptag').value.trim(),bio:$('#pbio').value.trim(),skills:[...pf.skills],
+    area_name:area.name.slice(0,60),lat:area.lat,lng:area.lng,rate,callout:call,days:pf.days,look:pf.look,photo_url:pf.photo||null};
   try{
-    await db.doc('pros/'+me).set(data);
-    const area=AREAS[data.area].name;
+    const {error}=await sb.from('pros').upsert(data);
+    if(error)throw error;
+    await loadPros();
+    pf.area=area;
+    const areaName=area.name;
     $('#mp').innerHTML=`<div class="p-6 sm:p-8 text-center">
-      <div class="mx-auto h-24 w-24 rounded-full overflow-hidden ring-4 ring-blue-100">${avatar({id:'done',name,trade:pf.trade,look:pf.look,photo:pf.photo?'/_blob/'+pf.photo:null},96)}</div>
+      <div class="mx-auto h-24 w-24 rounded-full overflow-hidden ring-4 ring-blue-100">${avatar({id:'done',name,trade:pf.trade,look:pf.look,photo:pf.photo},96)}</div>
       <h2 id="mTitle" class="mt-4 text-2xl font-extrabold text-navy-900">${pf.exists?'Listing updated':'You’re on Jone'}</h2>
       <p class="mt-2 text-slate-600"></p>
       <button type="button" id="pseeMe" class="${btnP} mt-6 w-full">See my listing</button></div>`;
-    $('#mp p').textContent=`People searching for ${data.skills.map(s=>s.toLowerCase()).join(', ')} near ${area} will now see you.`;
-    $('#pseeMe').addEventListener('click',()=>{closeModal();state.radius=0;state.today=false;setTrade(pf.trade)});
+    $('#mp p').textContent=`People searching for ${data.skills.map(s=>s.toLowerCase()).join(', ')} near ${areaName} will now see you.`;
+    $('#pseeMe').addEventListener('click',()=>{closeModal();state.radius=0;state.today=false;if(state.loc)setTrade(pf.trade);else needLoc()});
     showModal('#pseeMe');
   }catch(err){
     btn.disabled=false;btn.textContent=pf.exists?'Save changes':'Publish my listing';
-    perr('Couldn’t save your listing. You may need Contributor access to this page; ask its owner to share it with you as a Contributor.');
+    perr('Couldn’t save your listing. Check your connection and try again.');
   }
 }
 async function removePro(btn){
   if(!pf.removeArmed){pf.removeArmed=true;btn.textContent='Tap again to remove';return}
   btn.disabled=true;btn.textContent='Removing…';
-  try{await db.doc('pros/'+me).delete();closeModal()}catch(err){btn.disabled=false;btn.textContent='Remove my listing';pf.removeArmed=false;perr('Couldn’t remove your listing. Try again.')}
+  try{const {error}=await sb.from('pros').delete().eq('id',me);if(error)throw error;await loadPros();closeModal()}catch(err){btn.disabled=false;btn.textContent='Remove my listing';pf.removeArmed=false;perr('Couldn’t remove your listing. Try again.')}
 }
 
-/* connect */
+/* account: create / log in */
+function openAuth(kind){
+  mode='auth';
+  const inp='mt-1.5 block w-full h-11 px-3 rounded-md border border-slate-300 bg-white text-[15px] focus:outline-none focus:border-navy-900 focus:ring-1 focus:ring-navy-900';
+  const up=kind==='signup';
+  $('#mp').innerHTML=`<form id="aform" class="p-6 sm:p-8" novalidate>
+    <div class="flex items-start gap-3">
+      <div class="flex-1"><h2 id="mTitle" class="text-xl font-bold tracking-tight text-navy-900">${up?'Join Jone as a pro':'Log in to your listing'}</h2>
+      <p class="mt-1 text-[15px] text-slate-500">${up?'Create an account, then fill in your listing. It’s free.':'Welcome back. Log in to edit or remove your listing.'}</p></div>
+      <button type="button" data-close class="h-10 w-10 -mr-2 -mt-1 grid place-items-center rounded-xl text-slate-500 hover:bg-slate-100" aria-label="Close">${ic('x','h-5 w-5',2.4)}</button>
+    </div>
+    <div class="mt-6 space-y-4">
+      <div><label for="aemail" class="block text-[13px] font-medium text-slate-700">Email</label><input id="aemail" type="email" autocomplete="email" class="${inp}"></div>
+      <div><label for="apass" class="block text-[13px] font-medium text-slate-700">Password</label><input id="apass" type="password" autocomplete="${up?'new-password':'current-password'}" class="${inp}">${up?'<p class="mt-1 text-xs text-slate-500">At least 8 characters.</p>':''}</div>
+    </div>
+    <p id="aerr" role="alert" class="mt-3 min-h-5 text-[13px] font-medium text-amber-700"></p>
+    <button id="ago" class="mt-1 w-full h-11 rounded-md bg-navy-900 hover:bg-navy-700 text-white text-[15px] font-semibold transition-colors disabled:opacity-60">${up?'Create account':'Log in'}</button>
+    <p class="mt-4 text-center text-[13px] text-slate-500">${up?'Already listed?':'New to Jone?'} <button type="button" id="aswap" class="font-semibold text-amber-600 underline underline-offset-2">${up?'Log in':'Create an account'}</button></p>
+  </form>`;
+  $('#aswap').addEventListener('click',()=>openAuth(up?'login':'signup'));
+  $('#aform').addEventListener('submit',async e=>{
+    e.preventDefault();
+    const email=$('#aemail').value.trim(),password=$('#apass').value,err=$('#aerr'),btn=$('#ago');
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){err.textContent='Enter a valid email address.';$('#aemail').focus();return}
+    if(password.length<(up?8:1)){err.textContent=up?'Use at least 8 characters for your password.':'Enter your password.';$('#apass').focus();return}
+    err.textContent='';btn.disabled=true;btn.textContent=up?'Creating account…':'Logging in…';
+    try{
+      const {data,error}=up?await sb.auth.signUp({email,password}):await sb.auth.signInWithPassword({email,password});
+      if(error)throw error;
+      if(!data.session){err.textContent='Check your email to confirm your account, then log in here.';btn.disabled=false;btn.textContent=up?'Create account':'Log in';return}
+      setSession(data.session);openJoin();
+    }catch(x){
+      const m=String(x&&x.message||'').toLowerCase();
+      err.textContent=m.includes('already registered')||m.includes('already exists')?'That email already has an account. Log in instead.'
+        :m.includes('invalid login')?'Wrong email or password.'
+        :m.includes('password')?'Choose a stronger password: at least 8 characters, not a common one.'
+        :m.includes('rate')?'Too many tries. Wait a minute and try again.'
+        :'Something went wrong. Check your connection and try again.';
+      btn.disabled=false;btn.textContent=up?'Create account':'Log in';
+    }
+  });
+  showModal('#aemail');
+}
+
+/* connect to Supabase (settings come from /api/config) */
+function setSession(s){session=s||null;me=session?session.user.id:null;remap()}
+async function loadPros(){
+  const {data,error}=await sb.from('pros').select('*').limit(1000);
+  if(error){dbState='err';updateJoinNote();return}
+  dbState='ok';rawPros=data||[];remap();
+}
+const loadScript=src=>new Promise((ok,no)=>{const el=document.createElement('script');el.src=src;el.onload=ok;el.onerror=no;document.head.append(el)});
 updateJoinNote();
 (async()=>{
-  if(!window.claude||typeof claude.use!=='function'){dbState='off';updateJoinNote();return}
-  try{[db,user,assets]=await Promise.all([claude.use('db'),claude.use('user'),claude.use('assets')])}catch(err){}
-  if(!db){dbState='off';updateJoinNote();return}
-  try{me=user?await user.id():null}catch(err){}
-  try{isOwner=user?!!(await user.isOwner()):false}catch(err){}
-  const timer=setTimeout(()=>{if(dbState==='loading'){dbState='slow';updateJoinNote()}},10000);
-  db.collection('pros').onSnapshot(s=>{clearTimeout(timer);dbState='ok';rawPros=s.docs.map(x=>[x.id,x.data()]);remap()},()=>{clearTimeout(timer);dbState='err';updateJoinNote()});
-  db.collection('verified').onSnapshot(s=>{verifiedSet=new Set(s.docs.filter(x=>x.data()&&x.data().ok===true).map(x=>x.id));remap()},()=>{});
+  try{
+    if(location.protocol==='file:')throw 0;
+    const r=await fetch('/api/config');if(!r.ok)throw 0;
+    const c=await r.json();if(!c.supabaseUrl||!c.supabaseAnonKey)throw 0;
+    await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js');
+    SB_URL=c.supabaseUrl;sb=window.supabase.createClient(SB_URL,c.supabaseAnonKey);
+  }catch(err){sb=null;dbState='off';updateJoinNote();return}
+  try{const {data}=await sb.auth.getSession();setSession(data.session)}catch(err){}
+  sb.auth.onAuthStateChange((_e,s)=>{if((s&&s.user.id)!==me)setSession(s)});
+  await loadPros();
 })();
 
 render();

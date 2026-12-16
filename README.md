@@ -20,6 +20,18 @@ When someone searches, the page asks `/api/match` (in the `api` folder) to send 
 
 It uses the `claude-haiku-5-5` model by default. To use a different model, add a `JONE_AI_MODEL` variable.
 
+## Turn on pro sign-ups (Supabase)
+
+Tradespeople create an account with their email and a password, then publish, edit or remove their own listing. Listings are stored in a free Supabase database.
+
+1. Create a free project at https://supabase.com.
+2. Open **SQL Editor → New query**, paste everything from `supabase-setup.sql`, and press **Run**.
+3. Go to **Authentication → Sign In / Providers → Email** and turn off **Confirm email**. Supabase's built-in email only sends a handful of emails an hour, so sign-ups would get stuck without this.
+4. In **Project Settings → API**, copy the **Project URL** and the **anon public** key.
+5. In Vercel, open **Settings → Environment Variables** and add `SUPABASE_URL` and `SUPABASE_ANON_KEY` with those values, then redeploy.
+
+To give someone the Verified badge, open **Table Editor → pros** in Supabase and tick `verified` on their row. Pros can't do this themselves.
+
 ## Edit the styles
 
 `styles.css` is generated from the Tailwind classes in `index.html`. If you add new Tailwind classes, rebuild it:
@@ -32,4 +44,5 @@ npx tailwindcss@3 -c tailwind.config.js -i input.css -o styles.css --minify
 
 - The tradespeople shown are fictional sample profiles.
 - Bookings are not sent to anyone yet.
-- Pro sign-ups show "open soon" until a backend (accounts and a database, for example Supabase) is connected.
+- Pro sign-ups show "open soon" until Supabase is connected (see above).
+- There's no "forgot password" yet.
