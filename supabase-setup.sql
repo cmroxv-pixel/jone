@@ -26,6 +26,11 @@ create table if not exists public.pros (
 -- 2. Everyone can read listings; people can only change their own
 alter table public.pros enable row level security;
 
+grant select on table public.pros to anon;
+grant select, insert, update, delete on table public.pros to authenticated;
+grant select, insert, update, delete on table public.pros to service_role;
+revoke truncate, trigger, references on table public.pros from anon, authenticated;
+
 drop policy if exists "Anyone can view pros" on public.pros;
 create policy "Anyone can view pros" on public.pros
   for select using (true);
