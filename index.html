@@ -718,6 +718,58 @@ async function setLocation(raw){
   applyLoc(r.result);
 }
 
+/* ---------- Postcode autocomplete ---------- */
+function pcAutocomplete(input,onPick){
+  const box=document.createElement('div');box.className='relative';
+  input.before(box);box.append(input);
+  const list=document.createElement('ul');list.id=input.id+'List';list.setAttribute('role','listbox');
+  list.className='hidden absolute left-0 right-0 top-full mt-1 z-[70] bg-white rounded-xl border border-slate-200 shadow-xl py-1 max-h-64 overflow-y-auto text-left';
+  box.append(list);
+  input.setAttribute('role','combobox');input.setAttribute('aria-autocomplete','list');input.setAttribute('aria-controls',list.id);input.setAttribute('aria-expanded','false');
+  let items=[],active=-1,seq=0,timer=null,typed='';
+  const close=()=>{items=[];active=-1;list.classList.add('hidden');list.innerHTML='';input.setAttribute('aria-expanded','false');input.removeAttribute('aria-activedescendant')};
+  const show=()=>{
+    if(!items.length){close();return}
+    const t=typed.toUpperCase().replace(/\s+/g,'');
+    list.innerHTML=items.map((pc,i)=>{
+      let n=0,cut=0;for(;cut<pc.length&&n<t.length;cut++)if(pc[cut]!==' ')n++;
+      const hit=pc.replace(/\s+/g,'').startsWith(t);
+      return `<li role="option" id="${list.id}-${i}" aria-selected="${i===active}" data-i="${i}" class="px-4 py-2.5 cursor-pointer text-base sm:text-sm ${i===active?'bg-amber-50':'hover:bg-slate-50'}">${hit?`<b class="text-navy-900">${esc(pc.slice(0,cut))}</b><span class="text-slate-500">${esc(pc.slice(cut))}</span>`:`<span class="text-slate-700">${esc(pc)}</span>`}</li>`;
+    }).join('');
+    list.classList.remove('hidden');input.setAttribute('aria-expanded','true');
+    if(active>=0){input.setAttribute('aria-activedescendant',`${list.id}-${active}`);list.children[active].scrollIntoView({block:'nearest'})}
+    else input.removeAttribute('aria-activedescendant');
+  };
+  const pick=i=>{const pc=items[i];if(!pc)return;input.value=pc;close();onPick(pc)};
+  input.addEventListener('input',()=>{
+    clearTimeout(timer);
+    const v=input.value.trim();typed=v;
+    if(v.replace(/\s+/g,'').length<2||!/^[A-Z0-9 ]+$/i.test(v)){seq++;close();return}
+    timer=setTimeout(async()=>{
+      const my=++seq;
+      try{
+        const res=await fetch(`https://api.postcodes.io/postcodes/${encodeURIComponent(v)}/autocomplete?limit=6`);
+        const j=await res.json();
+        if(my!==seq||document.activeElement!==input)return;
+        items=(j&&Array.isArray(j.result)?j.result:[]).filter(x=>typeof x==='string').slice(0,6);
+        if(items.length===1&&items[0].replace(/\s+/g,'')===v.toUpperCase().replace(/\s+/g,''))items=[];
+        active=-1;show();
+      }catch(err){if(my===seq)close()}
+    },180);
+  });
+  input.addEventListener('keydown',e=>{
+    if(list.classList.contains('hidden'))return;
+    if(e.key==='ArrowDown'){e.preventDefault();active=(active+1)%items.length;show()}
+    else if(e.key==='ArrowUp'){e.preventDefault();active=active<=0?items.length-1:active-1;show()}
+    else if(e.key==='Enter'&&active>=0){e.preventDefault();pick(active)}
+    else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close()}
+    else if(e.key==='Tab'&&active>=0){pick(active)}
+  });
+  list.addEventListener('mousedown',e=>{const li=e.target.closest('[data-i]');if(li){e.preventDefault();pick(+li.dataset.i)}});
+  input.addEventListener('blur',()=>setTimeout(close,120));
+  return {close,isOpen:()=>!list.classList.contains('hidden')};
+}
+
 /* ---------- Welcome gate ---------- */
 const gateBehind=()=>[...document.body.children].filter(el=>el.id!=='gate'&&el.tagName!=='SCRIPT');
 function openGate(){
@@ -750,9 +802,11 @@ $('#gateForm').addEventListener('submit',async e=>{
 $('#gpc').addEventListener('input',()=>gateMsg(''));
 $('#gq').addEventListener('input',()=>gateMsg(''));
 $('#gatePro').addEventListener('click',()=>{closeGate();openJoin()});
+const gateAC=pcAutocomplete($('#gpc'),()=>{gateMsg('');$('#gq').focus()});
+pcAutocomplete($('#loc'),pc=>setLocation(pc));
 document.addEventListener('keydown',e=>{
   if(!$('#gate'))return;
-  if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();return}
+  if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();gateAC.close();return}
   if(e.key!=='Tab')return;
   const f=[...$('#gateForm').querySelectorAll('input,button:not([disabled])')];
   if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f[f.length-1].focus()}
