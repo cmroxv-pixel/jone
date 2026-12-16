@@ -17,11 +17,14 @@ create table if not exists public.pros (
   callout int not null check (callout between 0 and 300),
   days boolean[] not null check (cardinality(days) = 7),
   look jsonb not null default '{}'::jsonb,
-  photo_url text check (photo_url is null or char_length(photo_url) <= 400),
+  photo_url text not null check (char_length(photo_url) between 1 and 400),
   joined date not null default current_date,
   verified boolean not null default false,
   updated_at timestamptz not null default now()
 );
+
+-- Older setups: photos became required later
+alter table public.pros alter column photo_url set not null;
 
 -- 2. Everyone can read listings; people can only change their own
 alter table public.pros enable row level security;

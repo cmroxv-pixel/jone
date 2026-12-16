@@ -996,7 +996,7 @@ function cleanLook(L){L=L&&typeof L==='object'?L:{};return {s:num(L.s,0,5,1),h:n
 const okPhoto=u=>typeof u==='string'&&!!SB_URL&&u.startsWith(SB_URL+'/storage/v1/object/public/photos/')&&!/["'<>\s]/.test(u)?u:null;
 function toWorker(d){
   if(!d||typeof d!=='object'||!TRADES[d.trade]||typeof d.name!=='string'||!d.name.trim())return null;
-  const lat=+d.lat,lng=+d.lng;if(!Number.isFinite(lat)||!Number.isFinite(lng))return null;
+  const lat=+d.lat,lng=+d.lng;if(!Number.isFinite(lat)||!Number.isFinite(lng)||!okPhoto(d.photo_url))return null;
   const id=String(d.id),hh=strHash(id);
   const days=DAYS.map((_,i)=>Array.isArray(d.days)?d.days[i]===true:true);
   return {id:'p_'+id,docId:id,hid:hh%100000,real:true,mine:!!me&&id===me,
@@ -1044,17 +1044,10 @@ function openJoin(){
     <div class="px-5 sm:px-6 py-5 space-y-6">
       <div class="flex items-center gap-4 rounded-2xl bg-slate-50 ring-1 ring-slate-200 p-4">
         <div id="pprev" class="h-20 w-20 shrink-0 rounded-full overflow-hidden ring-2 ring-white shadow"></div>
-        <div class="flex-1"><p id="pprevName" class="font-bold text-navy-900 truncate"></p><p id="pprevSub" class="text-sm text-slate-500 truncate"></p>
-          ${sb?`<div class="mt-2 flex flex-wrap gap-2 items-center"><label class="cursor-pointer inline-flex items-center h-9 px-3 rounded-lg bg-white ring-1 ring-slate-300 text-sm font-semibold text-navy-900 hover:ring-navy-300">Upload a photo<input id="pphoto" type="file" accept="image/jpeg,image/png,image/webp" class="sr-only"></label><button type="button" id="pphotoRm" class="${pf.photo?'':'hidden '}text-sm font-semibold text-slate-500 underline">Remove photo</button><span id="pphotoMsg" class="text-xs text-slate-500"></span></div>`:''}
-        </div>
-      </div>
-      <div id="pbuilder">
-        <p class="${lab}">No photo? Make your picture</p>
-        <div class="mt-3 space-y-3 text-sm">
-          <div class="flex flex-wrap items-center gap-2"><span class="w-20 text-slate-500">Skin</span>${SKIN.map((c,i)=>`<button type="button" data-skin="${i}" aria-label="Skin tone ${i+1}" class="h-8 w-8 rounded-full ring-2 ring-offset-2" style="background:${c}"></button>`).join('')}</div>
-          <div class="flex flex-wrap items-center gap-2"><span class="w-20 text-slate-500">Hair</span>${HAIR.map((c,i)=>`<button type="button" data-hair="${i}" aria-label="Hair colour ${i+1}" class="h-8 w-8 rounded-full ring-2 ring-offset-2" style="background:${c}"></button>`).join('')}</div>
-          <div class="flex flex-wrap items-center gap-2"><span class="w-20 text-slate-500">Style</span>${STYLES.map(([k,l])=>`<button type="button" data-st="${k}" class="h-9 px-3 rounded-lg font-semibold"></button>`).join('')}</div>
-          <div class="flex flex-wrap items-center gap-2"><span class="w-20 text-slate-500">Extras</span><button type="button" data-beard class="h-9 px-3 rounded-lg font-semibold">Beard</button><button type="button" data-glasses class="h-9 px-3 rounded-lg font-semibold">Glasses</button></div>
+        <div class="flex-1">
+          <p class="${lab}">Your photo</p>
+          <p class="text-xs text-slate-500 mt-0.5">Required. A clear, recent photo of your face. Customers book people they can see.</p>
+          <div class="mt-2 flex flex-wrap gap-2 items-center"><label class="cursor-pointer inline-flex items-center h-9 px-3 rounded-lg bg-white ring-1 ring-slate-300 text-sm font-semibold text-navy-900 hover:ring-navy-300 focus-within:ring-2 focus-within:ring-navy-900"><span id="pphotoLbl">${pf.photo?'Change photo':'Upload a photo'}</span><input id="pphoto" type="file" accept="image/jpeg,image/png,image/webp" class="sr-only"></label><span id="pphotoMsg" class="text-xs text-slate-500"></span></div>
         </div>
       </div>
       <div class="grid sm:grid-cols-2 gap-4">
@@ -1091,21 +1084,11 @@ function renderSkills(){
 function renderDaysPick(){
   $('#pdays').innerHTML=DAYS.map((d,i)=>`<button type="button" data-dayi="${i}" aria-pressed="${pf.days[i]}" class="h-10 w-14 rounded-xl text-sm font-semibold transition ${chip(pf.days[i])}">${d}</button>`).join('');
 }
-function renderBuilder(){
-  const L=pf.look,b=$('#pbuilder');
-  b.classList.toggle('opacity-40',!!pf.photo);
-  b.querySelectorAll('[data-skin]').forEach(x=>x.style.setProperty('--tw-ring-color',+x.dataset.skin===L.s?'#2563eb':'transparent'));
-  b.querySelectorAll('[data-hair]').forEach(x=>x.style.setProperty('--tw-ring-color',+x.dataset.hair===L.h?'#2563eb':'transparent'));
-  b.querySelectorAll('[data-st]').forEach(x=>{x.textContent=STYLES.find(s=>s[0]===x.dataset.st)[1];x.className='h-9 px-3 rounded-lg font-semibold '+chip(x.dataset.st===L.st)});
-  b.querySelector('[data-beard]').className='h-9 px-3 rounded-lg font-semibold '+chip(L.beard);
-  b.querySelector('[data-glasses]').className='h-9 px-3 rounded-lg font-semibold '+chip(L.glasses);
-}
+function renderBuilder(){}
 function renderPreview(){
   const name=($('#pname')?.value||'').trim()||'Your name';
-  $('#pprev').innerHTML=avatar({id:'preview',name,trade:pf.trade,look:pf.look,photo:pf.photo},80);
-  $('#pprevName').textContent=name;
-  $('#pprevSub').textContent=pf.trade+(pf.skills.size?' · '+[...pf.skills].join(', '):'');
-  const rm=$('#pphotoRm');if(rm)rm.classList.toggle('hidden',!pf.photo);
+  $('#pprev').innerHTML=pf.photo?`<img src="${esc(pf.photo)}" alt="Your photo" class="h-full w-full object-cover">`:'<div class="h-full w-full grid place-items-center bg-slate-200 text-[11px] font-semibold text-slate-500 text-center leading-tight">No photo<br>yet</div>';
+  const l=$('#pphotoLbl');if(l)l.textContent=pf.photo?'Change photo':'Upload a photo';
 }
 function perr(msg){const el=$('#perr');el.textContent=msg;el.classList.toggle('hidden',!msg);if(msg)el.scrollIntoView({block:'nearest'})}
 function proClick(e){
@@ -1146,10 +1129,10 @@ async function proChange(e){
 }
 async function savePro(){
   const name=$('#pname').value.trim(),rate=Math.round(+$('#prate').value),call=Math.round(+$('#pcall').value||0);
-  const msg=name.length<2?'Please add your name.':!pf.skills.size?'Pick at least one thing you can fix.':!$('#pbio').value.trim()?'Add a sentence or two about you.'
+  const msg=!pf.photo?'Please upload a photo of yourself.':name.length<2?'Please add your name.':!pf.skills.size?'Pick at least one thing you can fix.':!$('#pbio').value.trim()?'Add a sentence or two about you.'
     :!(rate>=10&&rate<=300)?'Hourly rate should be between £10 and £300.':!(call>=0&&call<=300)?'Call-out fee should be between £0 and £300.'
     :!pf.days.some(Boolean)?'Pick at least one day you work.':!$('#pconsent').checked?'Please tick the box to agree to your listing being shown.':'';
-  if(msg){perr(msg);return}
+  if(msg){perr(msg);if(!pf.photo)setTimeout(()=>$('#pprev').scrollIntoView({behavior:'smooth',block:'center'}),400);return}
   const pcv=$('#ppc').value.trim();
   if(!pf.area||pcv){const bad=checkPC(pcv);if(bad){perr(bad);$('#ppc').focus();return}}
   perr('');
