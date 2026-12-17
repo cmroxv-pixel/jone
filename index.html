@@ -99,7 +99,7 @@ body{font-family:'Instrument Sans',system-ui,sans-serif;background:var(--paper);
 .pop-in{animation:pop .22s cubic-bezier(.2,.7,.3,1) both}
 #mp{border-radius:16px 16px 0 0}
 @media (min-width:640px){#mp{border-radius:16px}}
-#mp h2,#gate h2{font-family:'Lora',Georgia,serif;font-weight:600!important;letter-spacing:-.01em}
+#mp h2{font-family:'Lora',Georgia,serif;font-weight:600!important;letter-spacing:-.01em}
 #mp .rounded-xl{border-radius:8px}
 #mp .rounded-2xl{border-radius:12px}
 .noscroll::-webkit-scrollbar{display:none}.noscroll{scrollbar-width:none}
@@ -259,35 +259,6 @@ body{font-family:'Instrument Sans',system-ui,sans-serif;background:var(--paper);
   <div class="absolute inset-0 bg-navy-950/60 backdrop-blur-sm" data-close></div>
   <div class="absolute inset-0 flex items-end sm:items-center justify-center sm:p-4 pointer-events-none">
     <div id="mp" role="dialog" aria-modal="true" aria-labelledby="mTitle" class="pop-in pointer-events-auto bg-white w-full sm:max-w-xl max-h-[94vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl shadow-2xl"></div>
-  </div>
-</div>
-
-<!-- Welcome gate: needs a postcode and a problem before the site can be used -->
-<div id="gate" class="fixed inset-0 z-[60] bg-neutral-950/75 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
-  <div class="min-h-full grid place-items-center p-4">
-    <form id="gateForm" class="pop-in w-full max-w-[440px] bg-white rounded-2xl ring-1 ring-black/5 shadow-[0_30px_60px_-15px_rgba(0,0,0,.5)]" novalidate>
-      <div class="p-6 sm:p-7">
-        <p class="wordmark text-xl text-navy-900">JONE</p>
-        <h2 id="gateTitle" class="mt-6 text-[28px] leading-tight text-navy-950">What needs fixing, and where?</h2>
-        <p class="mt-1.5 text-[15px] text-slate-500">We’ll show you tradespeople nearby who can do it.</p>
-        <div class="mt-6 space-y-4">
-          <div>
-            <label for="gq" class="block text-[13px] font-medium text-slate-700">The problem</label>
-            <input id="gq" type="text" autocomplete="off" maxlength="200" placeholder="Leaking kitchen tap" class="mt-1.5 block w-full h-11 px-3 rounded-md border border-slate-300 bg-white text-[15px] text-slate-900 placeholder:text-slate-400 transition-colors hover:border-slate-400 focus:outline-none focus:border-navy-900 focus:ring-1 focus:ring-navy-900">
-          </div>
-          <div>
-            <label for="gpc" class="block text-[13px] font-medium text-slate-700">Your postcode</label>
-            <input id="gpc" type="text" autocomplete="postal-code" autocapitalize="characters" spellcheck="false" maxlength="10" placeholder="SW4 7AA" class="mt-1.5 block w-full h-11 px-3 rounded-md border border-slate-300 bg-white text-[15px] text-slate-900 placeholder:text-slate-400 transition-colors hover:border-slate-400 focus:outline-none focus:border-navy-900 focus:ring-1 focus:ring-navy-900 uppercase placeholder:normal-case">
-          </div>
-        </div>
-        <p id="gateMsg" role="alert" class="mt-3 min-h-5 text-[13px] font-medium text-amber-700"></p>
-        <button id="gateGo" class="mt-1 w-full h-12 rounded-lg bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white text-[15px] font-semibold transition-colors disabled:opacity-60">Show me who can help</button>
-      </div>
-      <div class="px-6 sm:px-7 py-4 border-t border-navy-100 bg-navy-50 rounded-b-2xl flex items-center justify-between gap-3 text-[13px]">
-        <span class="text-slate-500">Are you a tradesperson?</span>
-        <button type="button" id="gatePro" class="font-semibold text-amber-600 hover:text-amber-700">Join as a pro</button>
-      </div>
-    </form>
   </div>
 </div>
 
@@ -846,50 +817,8 @@ function pcAutocomplete(input,onPick){
   return {close,isOpen:()=>!list.classList.contains('hidden')};
 }
 
-/* ---------- Welcome gate ---------- */
-const gateBehind=()=>[...document.body.children].filter(el=>el.id!=='gate'&&el.tagName!=='SCRIPT');
-function openGate(){
-  gateBehind().forEach(el=>el.inert=true);
-  document.body.style.overflow='hidden';
-  setTimeout(()=>$('#gq').focus(),50);
-}
-function closeGate(){
-  const g=$('#gate');if(!g)return;
-  g.remove();
-  gateBehind().forEach(el=>el.inert=false);
-  document.body.style.overflow='';
-}
-function gateMsg(t,field){$('#gateMsg').textContent=t;if(field)$(field).focus()}
-$('#gateForm').addEventListener('submit',async e=>{
-  e.preventDefault();
-  const pc=$('#gpc').value,q=$('#gq').value.trim();
-  if(q.length<3){gateMsg('Tell us what needs fixing, like “leaking kitchen tap”.','#gq');return}
-  const bad=checkPC(pc);
-  if(bad){gateMsg(bad,'#gpc');return}
-  gateMsg('');
-  $('#gateGo').disabled=true;$('#gateGo').textContent='Checking your postcode…';
-  const r=await lookupPC(pc);
-  $('#gateGo').disabled=false;$('#gateGo').textContent='Show me who can help';
-  if(r.err){gateMsg(r.err,'#gpc');return}
-  closeGate();
-  pending={q};
-  applyLoc(r.result);
-});
-$('#gpc').addEventListener('input',()=>gateMsg(''));
-$('#gq').addEventListener('input',()=>gateMsg(''));
-$('#gatePro').addEventListener('click',()=>{closeGate();openJoin()});
-const gateAC=pcAutocomplete($('#gpc'),()=>{gateMsg('');($('#gq').value.trim()?$('#gateGo'):$('#gq')).focus()});
 pcAutocomplete($('#loc'),pc=>setLocation(pc));
-document.addEventListener('keydown',e=>{
-  if(!$('#gate'))return;
-  if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();gateAC.close();return}
-  if(e.key!=='Tab')return;
-  const f=[...$('#gateForm').querySelectorAll('input,button:not([disabled])')];
-  if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f[f.length-1].focus()}
-  else if(!e.shiftKey&&document.activeElement===f[f.length-1]){e.preventDefault();f[0].focus()}
-},true);
 const JOIN_RETURN=new URLSearchParams(location.search).get('join')==='1';
-if(JOIN_RETURN)closeGate();else openGate();
 $('#locForm').addEventListener('submit',e=>{e.preventDefault();if($('#q').value.trim()&&!pending)pending={q:$('#q').value};setLocation($('#loc').value)});
 $('#locBtn').addEventListener('click',()=>{window.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>{$('#loc').focus({preventScroll:true});$('#loc').select()},250)});
 $('#loc').addEventListener('input',()=>{if($('#locBox').classList.contains('err'))locMsg(state.loc?`Showing pros near ${state.loc.name}. Press Enter to change it.`:'We need your full postcode to show who can reach you.')});
