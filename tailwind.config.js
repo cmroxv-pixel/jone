@@ -1,4 +1,6 @@
 module.exports={content:["./index.html"],theme:{extend:{
-  colors:{navy:{50:'#f4f5f7',100:'#e4e6ea',200:'#c9cdd4',300:'#9ca3af',600:'#374151',700:'#1f2329',800:'#16181c',900:'#0a0a0a',950:'#000000'},amber:{50:'#eff6ff',100:'#dbeafe',200:'#bfdbfe',300:'#93c5fd',400:'#3b82f6',500:'#2563eb',600:'#1d4ed8',700:'#1e40af',800:'#1e3a8a',900:'#172554'}},
-  fontFamily:{sans:['"Plus Jakarta Sans"','system-ui','sans-serif']}
+  // navy = the black-and-grey ink scale; amber = the ultramarine accent (names kept so the markup didn't need renaming)
+  colors:{navy:{50:'#F7F8FA',100:'#ECEEF1',200:'#DFE3E8',300:'#B8BEC6',400:'#8A929C',500:'#6B737D',600:'#5A626C',700:'#3A4048',800:'#1C1F24',900:'#0A0A0A',950:'#000000'},
+          amber:{50:'#EEF1FD',100:'#DCE3FB',200:'#B9C6F6',300:'#8EA2EF',400:'#4F6BE3',500:'#1F3FD1',600:'#1A35B2',700:'#152B91',800:'#102170',900:'#0B1750'}},
+  fontFamily:{sans:['"Instrument Sans"','system-ui','sans-serif'],display:['Lora','Georgia','serif']}
 }}}

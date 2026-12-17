@@ -4,166 +4,253 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jone trade marketplace</title>
-<meta name="claude:search" content="A prototype marketplace for booking local home repair tradespeople, similar to TaskRabbit or Checkatrade. Type a household problem in plain English and a keyword engine picks the right trade, then ranks nearby plumbers, electricians, gardeners, carpenters, handymen, roofers and mechanics by skill match, distance and availability. Clean white design with deep teal and coral accents, filter controls, worker cards and a booking dialog with time slots and a cost estimate.">
+<meta name="description" content="Describe a household problem in plain English and Jone finds local plumbers, electricians, gardeners, carpenters, roofers, mechanics and handymen who can fix it, sorted by skill, distance and availability.">
 <link rel="stylesheet" href="styles.css">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light}
-.wordmark{font-family:'Lora',Georgia,'Times New Roman',serif;font-weight:700;letter-spacing:.08em;line-height:1}
+/* Jone tokens: paper white, true black ink, one ultramarine accent */
+:root{color-scheme:light;--ink:#000;--paper:#fff;--paper-2:#F7F8FA;--rule:#DFE3E8;--muted:#5A626C;--blue:#1F3FD1;--blue-tint:#EEF1FD}
 *{min-width:0}
-body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#f6f7f9;color:#0a0a0a;overflow-x:clip}
-@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
-.card-in{animation:fadeUp .4s cubic-bezier(.2,.7,.3,1) both}
-.pop-in{animation:pop .25s cubic-bezier(.2,.7,.3,1) both}
+body{font-family:'Instrument Sans',system-ui,sans-serif;background:var(--paper);color:var(--ink);overflow-x:clip;font-feature-settings:"ss01"}
+.font-display,.wordmark{font-family:'Lora',Georgia,'Times New Roman',serif}
+.wordmark{font-weight:700;letter-spacing:.08em;line-height:1}
+.bg-paper{background:var(--paper-2)}
+.tabular-nums,.price{font-variant-numeric:tabular-nums lining-nums}
+
+/* header */
+.site-head{background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--rule)}
+.navlink{position:relative;padding:4px 0;transition:color .15s}
+.navlink:hover{color:var(--ink)}
+.navlink::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1.5px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .2s}
+.navlink:hover::after{transform:scaleX(1)}
+
+/* hero: a faint survey grid and the search written as a sentence */
+.hero{background:var(--paper)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--blue-tint) 1px,transparent 1px),linear-gradient(90deg,var(--blue-tint) 1px,transparent 1px);background-size:40px 40px;-webkit-mask-image:radial-gradient(ellipse 70% 80% at 85% 20%,#000 10%,transparent 70%);mask-image:radial-gradient(ellipse 70% 80% at 85% 20%,#000 10%,transparent 70%);opacity:.9}
+.sline{font-family:'Lora',Georgia,serif;font-size:clamp(34px,6.2vw,72px);line-height:1.12;letter-spacing:-.02em;color:var(--ink)}
+.sline{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.3em;row-gap:.1em}
+.sline+.sline{margin-top:.12em}
+#searchForm{position:relative;z-index:3}
+#locForm{position:relative;z-index:2}
+.sline [role=listbox]{font-family:'Instrument Sans',system-ui,sans-serif;font-size:16px;line-height:1.4;letter-spacing:0;min-width:220px;font-style:normal}
+.slabel{font-weight:500;white-space:nowrap}
+.sfield{position:relative;display:inline-flex;align-items:baseline;flex:1 1 7em}
+.sfield-q{flex-basis:9em}
+.sfield-pc{flex:0 1 6.2em}
+.sfield::after{content:"";position:absolute;left:0;right:0;bottom:-.06em;height:3px;background:var(--ink);transition:background .2s,height .2s}
+.sfield:focus-within::after{background:var(--blue);height:4px}
+.sfield.err::after{background:var(--blue);height:4px}
+.sinput{width:100%;font:inherit;font-style:italic;font-weight:400;letter-spacing:-.015em;color:var(--blue);background:transparent;border:0;padding:0 .1em .02em;outline:none}
+.sinput:not(:placeholder-shown){font-style:normal;color:var(--ink)}
+.sinput::placeholder{color:#A9B0B9;font-style:italic}
+.sinput:focus-visible{outline:none}
+.sclear.hidden{display:none}
+.sclear{align-self:center;flex:none;height:36px;width:36px;display:grid;place-items:center;border-radius:8px;color:var(--muted)}
+.sclear:hover{background:var(--paper-2);color:var(--ink)}
+.sgps{font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;font-weight:600;letter-spacing:0;color:var(--blue);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px;align-self:center;margin-left:.4rem}
+.sgps:hover{color:var(--ink)}
+.sgps:disabled{opacity:.5}
+.ex{color:var(--ink);text-decoration:underline;text-decoration-color:#B9C3E8;text-underline-offset:4px;text-decoration-thickness:1.5px;transition:text-decoration-color .15s}
+.ex:hover{text-decoration-color:var(--blue)}
+.trust{padding:22px 0;display:flex;flex-direction:column;gap:2px;color:var(--muted)}
+.trust b{color:var(--ink);font-weight:600}
+@media (min-width:640px){.trust{padding:26px 28px}.trust:first-child{padding-left:0}.trust+.trust{border-left:1px solid var(--rule)}}
+@media (max-width:639px){.trust+.trust{border-top:1px solid var(--rule)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.rise{animation:rise .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0ms)}
+
+/* filters */
+.fhead{font-size:13px;font-weight:600;color:var(--muted)}
+.tchip{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;height:40px;padding:0 14px;border-radius:8px;font-size:15px;font-weight:500;color:var(--ink);white-space:nowrap;transition:background .15s}
+.tchip:hover{background:#EDEFF2}
+.tchip[aria-pressed="true"]{background:var(--ink);color:#fff}
+.tchip .auto{font-size:12px;font-weight:600;color:#B9C6F6}
+@media (max-width:1023px){.tchip{box-shadow:inset 0 0 0 1px var(--rule);background:#fff}.tchip[aria-pressed="true"]{box-shadow:none}}
+.seg{height:34px;border-radius:6px;font-size:14px;font-weight:600;color:var(--muted);transition:background .15s,color .15s}
+.seg:hover{color:var(--ink)}
+.seg[aria-pressed="true"]{background:var(--ink);color:#fff}
+
+/* results rows */
+.prow{display:grid;grid-template-columns:76px minmax(0,1fr);gap:18px 20px;padding:26px 0;border-bottom:1px solid var(--rule)}
+@media (min-width:768px){.prow{grid-template-columns:96px minmax(0,1fr) 210px;gap:0 28px;padding:30px 0}}
+.prow .ph{width:76px;height:76px;border-radius:12px;overflow:hidden}
+.prow .ph svg,.prow .ph img{width:100%;height:100%;display:block}
+@media (min-width:768px){.prow .ph{width:96px;height:96px}}
+.prow .side{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding-top:4px}
+@media (min-width:768px){.prow .side{grid-column:auto;flex-direction:column;align-items:stretch;gap:0;padding-top:0;text-align:right}}
+.pick{border-left:3px solid var(--blue);padding:2px 0 2px 14px}
+.tag{display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:6px;font-size:13px;font-weight:500;color:var(--muted);box-shadow:inset 0 0 0 1px var(--rule)}
+.tag.on{background:var(--blue-tint);color:var(--blue);box-shadow:none;font-weight:600}
+.dot{display:inline-block;height:8px;width:8px;border-radius:99px;margin-right:7px;vertical-align:1px}
+.card-in{animation:fadeIn .35s ease-out both}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* how it works */
+.step{border-top:1px solid var(--ink);padding-top:20px}
+.stepn{font-family:'Lora',Georgia,serif;font-size:44px;line-height:1;font-weight:500;color:var(--blue);font-variant-numeric:lining-nums}
+.step h3{margin-top:18px;font-size:20px;font-weight:600;color:var(--ink)}
+.step p{margin-top:8px;font-size:16px;line-height:1.6;color:var(--muted);max-width:36ch}
+
+/* dialogs share the type */
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
+.pop-in{animation:pop .22s cubic-bezier(.2,.7,.3,1) both}
+#mp{border-radius:16px 16px 0 0}
+@media (min-width:640px){#mp{border-radius:16px}}
+#mp h2,#gate h2{font-family:'Lora',Georgia,serif;font-weight:600!important;letter-spacing:-.01em}
+#mp .rounded-xl{border-radius:8px}
+#mp .rounded-2xl{border-radius:12px}
 .noscroll::-webkit-scrollbar{display:none}.noscroll{scrollbar-width:none}
-:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.sinput:focus-visible{outline:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body class="min-h-screen antialiased">
+<a href="#results" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[80] focus:bg-white focus:px-4 focus:py-2 focus:rounded-lg focus:ring-2 focus:ring-amber-500">Skip to results</a>
 
 <!-- Header -->
-<header class="sticky top-0 z-30 bg-white border-b border-slate-200">
-  <div class="max-w-6xl mx-auto px-4 h-16 flex items-center gap-4">
-    <a href="#" class="shrink-0 wordmark text-[26px] text-navy-900 hover:text-amber-600 transition-colors" aria-label="Jone home" title="Jone: job done">JONE</a>
-    <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 ml-6">
-      <a href="#how" class="hover:text-navy-800">How it works</a>
-      <a href="#results" class="hover:text-navy-800">Browse trades</a>
-      <button type="button" data-join class="hover:text-navy-800">Join as a pro</button>
+<header class="site-head sticky top-0 z-30">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 h-[68px] flex items-center gap-8">
+    <a href="#" class="wordmark text-[28px] text-navy-950 hover:text-amber-600 transition-colors" aria-label="Jone home" title="Jone: job done">JONE</a>
+    <nav class="hidden md:flex items-center gap-7 text-[15px] text-navy-700" aria-label="Main">
+      <a href="#results" class="navlink">Find a pro</a>
+      <a href="#how" class="navlink">How it works</a>
+      <button type="button" data-join class="navlink">For tradespeople</button>
     </nav>
-    <button type="button" id="locBtn" class="ml-auto inline-flex items-center gap-2 h-10 pl-3 pr-3.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-navy-900 hover:border-navy-300 transition">
-
-      <span id="locLabel">Set your location</span>
+    <button type="button" id="locBtn" class="ml-auto inline-flex items-center h-10 px-4 rounded-lg ring-1 ring-inset ring-navy-200 hover:ring-navy-950 text-[15px] font-semibold text-navy-950 tabular-nums transition-shadow">
+      <span id="locLabel">Set location</span>
     </button>
   </div>
 </header>
 
-<!-- Hero -->
-<section class="relative bg-navy-900 text-white overflow-hidden">
-  <div class="absolute inset-0 opacity-60" style="background:radial-gradient(60rem 30rem at 85% -10%,#1e3a8a 0,transparent 60%),radial-gradient(40rem 20rem at -10% 110%,#172554 0,transparent 60%)"></div>
-  <div class="relative max-w-6xl mx-auto px-4 pt-12 pb-16 md:pt-16 md:pb-20 grid lg:grid-cols-[1.35fr_1fr] gap-10 items-center">
-    <div>
-      <h1 class="text-[34px] sm:text-5xl font-extrabold leading-[1.05] tracking-tight">Describe the problem.<br><span class="text-amber-400">We'll find the right pro nearby.</span></h1>
-      <p class="mt-4 text-navy-100 text-base sm:text-lg max-w-xl">Type what's wrong in your own words. We work out which trade you need, then show vetted local people who can come out soonest.</p>
+<!-- Hero: the search is written as a sentence -->
+<section class="hero relative overflow-hidden">
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="relative max-w-6xl mx-auto px-5 sm:px-8 pt-14 pb-12 sm:pt-24 sm:pb-16">
+    <h1 class="sr-only">Find a local tradesperson for the job you describe</h1>
 
-      <form id="locForm" class="mt-7" novalidate>
-        <label for="loc" class="block text-sm font-semibold text-white mb-2"><span class="inline-grid place-items-center h-5 w-5 mr-1.5 rounded-full bg-amber-500 text-white text-xs font-extrabold">1</span>Where are you?</label>
-        <div id="locBox" class="bg-white rounded-2xl p-2 flex flex-col sm:flex-row gap-2 shadow-2xl shadow-navy-950/40 transition">
-          <div class="relative flex-1">
-
-            <input id="loc" type="text" autocomplete="postal-code" autocapitalize="characters" spellcheck="false" maxlength="10" placeholder="Your full postcode, e.g. SW4 7AA" aria-describedby="locMsg" class="w-full h-12 px-4 rounded-xl text-base font-semibold uppercase placeholder:normal-case placeholder:font-normal text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400">
-          </div>
-          <button type="submit" id="locGo" class="h-12 px-5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm transition">Set location</button>
-          <button type="button" id="locGps" class="h-12 px-4 rounded-xl ring-1 ring-slate-300 hover:ring-navy-300 text-navy-900 font-semibold text-sm inline-flex items-center justify-center gap-2 transition">Use my location</button>
-        </div>
-        <p id="locMsg" class="mt-2 text-sm text-navy-100" role="status" aria-live="polite">Enter your full postcode so we can find pros who can reach you.</p>
+    <div class="sentence">
+      <form id="searchForm" role="search" class="sline rise" style="--d:0ms">
+        <label for="q" class="slabel">I need help with</label>
+        <span class="sfield sfield-q">
+          <input id="q" type="text" autocomplete="off" placeholder="a leaking kitchen tap" class="sinput">
+          <button type="button" id="clearQ" class="hidden sclear" aria-label="Clear search"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+        </span>
       </form>
-
-      <p class="mt-6 mb-2 text-sm font-semibold text-white"><span class="inline-grid place-items-center h-5 w-5 mr-1.5 rounded-full bg-amber-500 text-white text-xs font-extrabold">2</span>What’s the problem?</p>
-      <form id="searchForm" class="bg-white rounded-2xl p-2 flex flex-col sm:flex-row gap-2 shadow-2xl shadow-navy-950/40" role="search">
-        <label for="q" class="sr-only">Describe your household problem</label>
-        <div class="relative flex-1">
-          <svg class="h-5 w-5 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-          <input id="q" type="text" autocomplete="off" placeholder="e.g. leaking kitchen tap" class="w-full h-14 pl-11 pr-10 rounded-xl text-base text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400">
-          <button type="button" id="clearQ" class="hidden absolute right-2 top-1/2 -translate-y-1/2 h-9 w-9 grid place-items-center rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100" aria-label="Clear search">
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-          </button>
-        </div>
-        <button id="findBtn" class="h-14 px-7 rounded-xl bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-white font-bold text-base transition">Find help</button>
+      <form id="locForm" class="sline rise" style="--d:120ms" novalidate>
+        <label for="loc" class="slabel">near</label>
+        <span id="locBox" class="sfield sfield-pc">
+          <input id="loc" type="text" autocomplete="postal-code" autocapitalize="characters" spellcheck="false" maxlength="10" placeholder="your postcode" aria-describedby="locMsg" class="sinput uppercase placeholder:normal-case">
+        </span>
+        <button type="submit" id="locGo" class="sr-only">Set location</button>
+        <button type="button" id="locGps" class="sgps">Use my location</button>
       </form>
+      <p id="locMsg" class="mt-3 text-[15px] text-navy-600" role="status" aria-live="polite">We need your full postcode to show who can reach you.</p>
 
-      <div class="mt-4">
-        <p class="text-sm text-navy-200 mb-2">Try one:</p>
-        <div id="pills" class="flex flex-wrap gap-2"></div>
+      <div class="mt-8 flex flex-col sm:flex-row sm:items-center gap-x-7 gap-y-5 rise" style="--d:240ms">
+        <button id="findBtn" form="searchForm" class="h-14 px-8 rounded-lg bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white text-[17px] font-semibold transition-colors self-start">Find a pro</button>
+        <div class="text-[15px] text-navy-600 leading-relaxed">
+          <span class="text-navy-950 font-medium">Or try</span>
+          <span id="pills"></span>
+        </div>
       </div>
-
-      <ul class="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-sm text-navy-100">
-        <li>ID-checked and insured</li>
-        <li>Upfront call-out prices</li>
-        <li>Book in under a minute</li>
-      </ul>
     </div>
 
-    <!-- How matching works -->
-    <div id="how" class="hidden lg:block">
-      <div class="bg-white/[.06] ring-1 ring-white/10 rounded-3xl p-6 backdrop-blur">
-        <p class="font-semibold text-white">How we rank your matches</p>
-        <div class="mt-5 space-y-4">
-          <div class="flex gap-4 items-start">
-            <div class="flex-1"><div class="flex justify-between text-sm"><b>Skill match</b><span class="text-navy-200">50%</span></div><div class="h-2 mt-2 rounded-full bg-white/10"><div class="h-2 rounded-full bg-amber-400" style="width:50%"></div></div><p class="text-sm text-navy-200 mt-1.5">Has the exact skill your problem needs</p></div>
-          </div>
-          <div class="flex gap-4 items-start">
-            <div class="flex-1"><div class="flex justify-between text-sm"><b>Proximity</b><span class="text-navy-200">30%</span></div><div class="h-2 mt-2 rounded-full bg-white/10"><div class="h-2 rounded-full bg-white" style="width:30%"></div></div><p class="text-sm text-navy-200 mt-1.5">Closer pros arrive faster and charge less to travel</p></div>
-          </div>
-          <div class="flex gap-4 items-start">
-            <div class="flex-1"><div class="flex justify-between text-sm"><b>Availability</b><span class="text-navy-200">20%</span></div><div class="h-2 mt-2 rounded-full bg-white/10"><div class="h-2 rounded-full bg-blue-400" style="width:20%"></div></div><p class="text-sm text-navy-200 mt-1.5">Who can come today, tomorrow or later this week</p></div>
-          </div>
+    <p class="mt-12 max-w-[56ch] text-[17px] leading-relaxed text-navy-700 rise" style="--d:360ms">Describe the problem the way you’d explain it to a friend. Jone works out which trade you need and shows local people with the right skills, sorted by who can get to you soonest.</p>
+  </div>
+  <div class="relative border-t border-navy-100">
+    <ul class="max-w-6xl mx-auto px-5 sm:px-8 grid sm:grid-cols-3 text-[15px]">
+      <li class="trust"><b>ID-checked and insured</b><span>Verified pros are marked on their listing.</span></li>
+      <li class="trust"><b>Prices before you book</b><span>Hourly rate and call-out fee, shown upfront.</span></li>
+      <li class="trust"><b>Book in under a minute</b><span>Pick a day and an arrival time. That’s it.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- Results -->
+<main id="results" class="bg-paper scroll-mt-[68px]">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-16 lg:grid lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-14">
+
+    <aside class="lg:sticky lg:top-[100px] lg:self-start" aria-label="Filters">
+      <p class="fhead">Trade</p>
+      <div id="tradeChips" class="mt-2 flex lg:flex-col gap-1 overflow-x-auto lg:overflow-visible noscroll -mx-5 px-5 lg:mx-0 lg:px-0" role="group" aria-label="Filter by trade"></div>
+
+      <div class="mt-6 lg:mt-8 grid grid-cols-2 lg:grid-cols-1 gap-x-6 gap-y-6">
+        <div class="col-span-2 lg:col-span-1">
+          <p class="fhead">Distance in miles</p>
+          <div id="radius" class="mt-2 grid grid-cols-5 rounded-lg ring-1 ring-inset ring-navy-200 p-0.5" role="group" aria-label="Maximum distance"></div>
+        </div>
+        <label class="flex items-center justify-between gap-3 cursor-pointer select-none">
+          <span class="text-[15px] font-medium text-navy-950">Available today</span>
+          <button type="button" id="today" role="switch" aria-checked="false" class="relative h-6 w-11 rounded-full bg-navy-200 transition-colors shrink-0">
+            <span class="absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-white shadow-sm transition-transform"></span>
+          </button>
+        </label>
+        <div>
+          <label for="sort" class="fhead block">Sort by</label>
+          <select id="sort" class="mt-2 h-10 w-full rounded-lg ring-1 ring-inset ring-navy-200 border-0 bg-white px-3 text-base sm:text-[15px] font-medium text-navy-950 cursor-pointer">
+            <option value="best">Best match</option>
+            <option value="near">Nearest</option>
+            <option value="soon">Soonest available</option>
+            <option value="rating">Highest rated</option>
+            <option value="price">Lowest hourly rate</option>
+          </select>
         </div>
       </div>
+    </aside>
+
+    <div class="mt-10 lg:mt-0">
+      <div id="detect" class="hidden mb-8"></div>
+      <h2 id="resTitle" class="font-display text-[30px] sm:text-[36px] leading-tight font-semibold tracking-[-0.01em] text-navy-950">Tradespeople near you</h2>
+      <p id="resSub" class="mt-1 text-[15px] text-navy-600"></p>
+      <div id="grid" class="mt-6 border-t border-navy-950"></div>
+      <div id="empty" class="hidden mt-6"></div>
+      <p class="mt-6 text-[13px] text-navy-500">Profiles marked “Sample” are made-up examples to show how Jone works.</p>
+    </div>
+  </div>
+</main>
+
+<!-- How it works -->
+<section id="how" class="bg-white border-t border-navy-100 scroll-mt-[68px]">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
+    <h2 class="font-display text-[34px] sm:text-[44px] leading-[1.1] font-semibold tracking-[-0.015em] text-navy-950 max-w-[18ch]">From “something’s broken” to someone at the door.</h2>
+    <ol class="mt-12 grid md:grid-cols-3 gap-10 md:gap-12">
+      <li class="step"><span class="stepn">1</span><h3>Say what’s wrong</h3><p>Plain words are fine. “Tap won’t stop dripping” or “car makes a grinding noise” both work. Spelling mistakes too.</p></li>
+      <li class="step"><span class="stepn">2</span><h3>We pick the trade</h3><p>Jone reads your problem, works out the trade and the exact skill, and puts the people who have it at the top.</p></li>
+      <li class="step"><span class="stepn">3</span><h3>Book a time</h3><p>Choose a day and an arrival window, see the estimate, and confirm. You pay the tradesperson after the job.</p></li>
+    </ol>
+
+    <div class="mt-16 max-w-3xl">
+      <p class="text-[17px] text-navy-950 font-medium">How the best match is worked out</p>
+      <div class="mt-4 flex h-3 rounded-full overflow-hidden" aria-hidden="true"><span class="bg-amber-500" style="width:50%"></span><span class="bg-navy-950" style="width:30%"></span><span class="bg-navy-200" style="width:20%"></span></div>
+      <dl class="mt-4 grid sm:grid-cols-3 gap-4 text-[15px]">
+        <div><dt class="flex items-center gap-2 font-semibold text-navy-950"><span class="h-2.5 w-2.5 rounded-full bg-amber-500"></span>Skill, 50%</dt><dd class="mt-1 text-navy-600">Has the exact skill your problem needs.</dd></div>
+        <div><dt class="flex items-center gap-2 font-semibold text-navy-950"><span class="h-2.5 w-2.5 rounded-full bg-navy-950"></span>Distance, 30%</dt><dd class="mt-1 text-navy-600">Closer means a faster arrival and less travel cost.</dd></div>
+        <div><dt class="flex items-center gap-2 font-semibold text-navy-950"><span class="h-2.5 w-2.5 rounded-full bg-navy-200"></span>Availability, 20%</dt><dd class="mt-1 text-navy-600">Who can come today, tomorrow or later this week.</dd></div>
+      </dl>
     </div>
   </div>
 </section>
 
-<!-- Main -->
-<main id="results" class="max-w-6xl mx-auto px-4 -mt-8 relative pb-16 scroll-mt-20">
-  <!-- Detection panel -->
-  <div id="detect" class="hidden mb-4"></div>
-
-  <!-- Filters -->
-  <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
-    <div class="flex items-center gap-2 overflow-x-auto noscroll -mx-1 px-1 pb-1" id="tradeChips" role="group" aria-label="Filter by trade"></div>
-    <div class="mt-4 pt-4 border-t border-slate-100 flex flex-wrap items-center gap-x-6 gap-y-4">
-      <div class="flex items-center gap-3">
-        <span class="text-sm font-semibold text-slate-700">Within</span>
-        <div id="radius" class="inline-flex rounded-xl bg-white ring-1 ring-slate-200 p-1" role="group" aria-label="Maximum distance"></div>
-      </div>
-      <label class="flex items-center gap-3 cursor-pointer select-none">
-        <button type="button" id="today" role="switch" aria-checked="false" class="relative h-7 w-12 rounded-full bg-slate-300 transition-colors">
-          <span class="absolute top-1 left-1 h-5 w-5 rounded-full bg-white shadow transition-transform"></span>
-        </button>
-        <span class="text-sm font-semibold text-slate-700">Available today only</span>
-      </label>
-      <label class="flex items-center gap-2 ml-auto">
-        <span class="text-sm text-slate-500">Sort by</span>
-        <select id="sort" class="h-10 rounded-xl border border-slate-300 bg-white px-3 text-base sm:text-sm font-semibold text-navy-900 cursor-pointer">
-          <option value="best">Best match</option>
-          <option value="near">Nearest</option>
-          <option value="soon">Soonest available</option>
-          <option value="rating">Highest rated</option>
-          <option value="price">Lowest hourly rate</option>
-        </select>
-      </label>
-    </div>
-  </div>
-
-  <div class="mt-6 flex flex-wrap items-end justify-between gap-2">
+<!-- For tradespeople -->
+<section class="bg-navy-950 text-white">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24 grid md:grid-cols-[minmax(0,1fr)_auto] gap-10 md:items-end">
     <div>
-      <h2 id="resTitle" class="text-2xl font-extrabold text-navy-900">Tradespeople near you</h2>
-      <p id="resSub" class="text-sm text-slate-500 mt-1"></p>
+      <h2 class="font-display text-[34px] sm:text-[48px] leading-[1.08] font-semibold tracking-[-0.015em] max-w-[16ch]">Get found by people who need your trade.</h2>
+      <p class="mt-5 text-[17px] leading-relaxed text-navy-200 max-w-[52ch]">List yourself for free. Choose your skills, area and working days, and Jone shows you to people nearby searching for exactly that.</p>
+      <p id="joinNote" class="mt-4 text-[15px] text-amber-300"></p>
     </div>
-    <p class="text-xs text-slate-400">Profiles marked “Sample” are fictional examples</p>
+    <button type="button" data-join class="h-14 px-8 rounded-lg bg-white hover:bg-amber-100 text-navy-950 text-[17px] font-semibold transition-colors justify-self-start">Join as a pro, free</button>
   </div>
+</section>
 
-  <div id="grid" class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
-  <div id="empty" class="hidden mt-4"></div>
-
-  <section class="mt-12 rounded-3xl bg-navy-900 text-white p-6 sm:p-10 grid md:grid-cols-[minmax(0,1fr)_auto] gap-6 items-center">
-    <div>
-      <h2 class="text-2xl sm:text-3xl font-extrabold">Are you a tradesperson?</h2>
-      <p class="mt-2 text-navy-100 max-w-xl">List yourself on Jone for free. Pick your skills, area and working days, and people nearby who need exactly that will find you.</p>
-      <p id="joinNote" class="mt-3 text-sm text-amber-300"></p>
-    </div>
-    <button type="button" data-join class="h-12 px-6 rounded-xl bg-amber-500 hover:bg-amber-400 text-white font-bold">Join as a pro, free</button>
-  </section>
-</main>
-
-<footer class="bg-navy-950 text-navy-200 text-sm">
-  <div class="max-w-6xl mx-auto px-4 py-8 flex flex-wrap gap-4 justify-between">
-    <span class="wordmark text-lg text-white">JONE</span>
-    <span>Prototype. Profiles marked “Sample” are fictional; pros who join are real people. Bookings are not sent yet.</span>
+<footer class="bg-white border-t border-navy-100">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 py-10 flex flex-col sm:flex-row sm:items-center gap-4 justify-between">
+    <span class="wordmark text-[22px] text-navy-950">JONE</span>
+    <p class="text-[13px] text-navy-500 max-w-[60ch]">Prototype. Profiles marked “Sample” are made up; pros who join are real people. Bookings aren’t sent to anyone yet.</p>
   </div>
 </footer>
 
@@ -178,10 +265,10 @@ body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#f6f7f9;col
 <!-- Welcome gate: needs a postcode and a problem before the site can be used -->
 <div id="gate" class="fixed inset-0 z-[60] bg-neutral-950/75 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
   <div class="min-h-full grid place-items-center p-4">
-    <form id="gateForm" class="pop-in w-full max-w-[420px] bg-white rounded-xl ring-1 ring-black/5 shadow-[0_30px_60px_-15px_rgba(0,0,0,.5)]" novalidate>
+    <form id="gateForm" class="pop-in w-full max-w-[440px] bg-white rounded-2xl ring-1 ring-black/5 shadow-[0_30px_60px_-15px_rgba(0,0,0,.5)]" novalidate>
       <div class="p-6 sm:p-7">
         <p class="wordmark text-xl text-navy-900">JONE</p>
-        <h2 id="gateTitle" class="mt-6 text-[22px] leading-tight font-bold tracking-tight text-navy-900">What needs fixing, and where?</h2>
+        <h2 id="gateTitle" class="mt-6 text-[28px] leading-tight text-navy-950">What needs fixing, and where?</h2>
         <p class="mt-1.5 text-[15px] text-slate-500">We’ll show you tradespeople nearby who can do it.</p>
         <div class="mt-6 space-y-4">
           <div>
@@ -194,11 +281,11 @@ body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#f6f7f9;col
           </div>
         </div>
         <p id="gateMsg" role="alert" class="mt-3 min-h-5 text-[13px] font-medium text-amber-700"></p>
-        <button id="gateGo" class="mt-1 w-full h-11 rounded-md bg-navy-900 hover:bg-navy-700 active:bg-black text-white text-[15px] font-semibold transition-colors disabled:opacity-60">Show me who can help</button>
+        <button id="gateGo" class="mt-1 w-full h-12 rounded-lg bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white text-[15px] font-semibold transition-colors disabled:opacity-60">Show me who can help</button>
       </div>
-      <div class="px-6 sm:px-7 py-3.5 border-t border-slate-100 bg-slate-50 rounded-b-xl flex items-center justify-between gap-3 text-[13px]">
+      <div class="px-6 sm:px-7 py-4 border-t border-navy-100 bg-navy-50 rounded-b-2xl flex items-center justify-between gap-3 text-[13px]">
         <span class="text-slate-500">Are you a tradesperson?</span>
-        <button type="button" id="gatePro" class="font-semibold text-amber-600 hover:text-amber-700">Join as a pro →</button>
+        <button type="button" id="gatePro" class="font-semibold text-amber-600 hover:text-amber-700">Join as a pro</button>
       </div>
     </form>
   </div>
@@ -423,9 +510,9 @@ function miles(a,b){
 const dayDate=n=>{const d=new Date();d.setDate(d.getDate()+n);return d};
 const weekday=n=>dayDate(n).toLocaleDateString('en-GB',{weekday:'long'});
 function avail(n){
-  if(n===0)return {t:'Available Today',c:'bg-blue-50 text-blue-700 ring-blue-600/25',d:'bg-blue-500'};
-  if(n===1)return {t:'Available Tomorrow',c:'bg-amber-50 text-amber-800 ring-amber-600/25',d:'bg-amber-500'};
-  return {t:'Next Available: '+weekday(n),c:'bg-slate-100 text-slate-600 ring-slate-500/20',d:'bg-slate-400'};
+  if(n===0)return {t:'Available today',c:'bg-blue-50 text-blue-700 ring-blue-600/25',d:'bg-blue-500'};
+  if(n===1)return {t:'Available tomorrow',c:'bg-amber-50 text-amber-800 ring-amber-600/25',d:'bg-amber-500'};
+  return {t:'Next free '+weekday(n),c:'bg-slate-100 text-slate-600 ring-slate-500/20',d:'bg-slate-400'};
 }
 
 /* ---------- State ---------- */
@@ -458,46 +545,38 @@ function compute(){
 }
 
 /* ---------- Rendering ---------- */
-const PILLS=['leaking kitchen tap','tripping fuse box','broken fence panel','overgrown hedge','blocked shower drain','slipped roof tiles','flatpack wardrobe','car battery flat','radaitor not warming up'];
-$('#pills').innerHTML=PILLS.map(p=>`<button type="button" data-pill="${esc(p)}" class="px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 ring-1 ring-white/15 text-sm font-medium text-white transition">${esc(p)}</button>`).join('');
+const PILLS=['leaking kitchen tap','tripping fuse box','overgrown hedge','car battery flat','radaitor not warming up'];
+$('#pills').innerHTML=PILLS.map((p,i,a)=>`<button type="button" data-pill="${esc(p)}" class="ex">${esc(p)}</button>${i<a.length-2?', ':i===a.length-2?' or ':''}`).join('');
 
 function renderChips(){
   const active=state.an&&state.an.ok?state.an.trade:state.trade;
   const auto=state.an&&state.an.ok;
   $('#tradeChips').innerHTML=['All',...Object.keys(TRADES)].map(t=>{
     const on=t===active&&!(auto&&t==='All');
-    const icon=t==='All'?'grid':TRADES[t].icon;
-    return `<button type="button" data-trade="${t}" aria-pressed="${on}" class="shrink-0 inline-flex items-center gap-2 h-11 px-4 rounded-xl text-sm font-semibold transition ${on?'bg-navy-900 text-white shadow':'bg-white ring-1 ring-slate-200 text-slate-700 hover:ring-navy-300'}">${ic(icon)}${t==='All'?'All trades':t}${on&&auto?'<span class="text-[11px] font-bold bg-amber-400 text-white rounded-md px-1.5 py-0.5">Auto</span>':''}</button>`;
+    return `<button type="button" data-trade="${t}" aria-pressed="${on}" class="tchip">${t==='All'?'All trades':(p=>p[0].toUpperCase()+p.slice(1))(plural(t))}${on&&auto?'<span class="auto">matched</span>':''}</button>`;
   }).join('');
-  $('#radius').innerHTML=[1,5,10,25,0].map(r=>`<button type="button" data-radius="${r}" aria-pressed="${state.radius===r}" class="h-9 px-3 rounded-lg text-sm font-semibold transition ${state.radius===r?'bg-navy-900 text-white shadow':'text-slate-600 hover:text-navy-900'}">${r?r+' mi':'Any'}</button>`).join('');
+  $('#radius').innerHTML=[1,5,10,25,0].map(r=>`<button type="button" data-radius="${r}" aria-pressed="${state.radius===r}" aria-label="${r?'Within '+r+' miles':'Any distance'}" class="seg">${r||'Any'}</button>`).join('');
   const tg=$('#today');
   tg.setAttribute('aria-checked',state.today);
-  tg.className=`relative h-7 w-12 rounded-full transition-colors ${state.today?'bg-blue-500':'bg-slate-300'}`;
+  tg.className=`relative h-6 w-11 rounded-full transition-colors shrink-0 ${state.today?'bg-amber-500':'bg-navy-200'}`;
   tg.firstElementChild.style.transform=state.today?'translateX(20px)':'none';
 }
 
 function renderDetect(){
   const an=state.an,el=$('#detect');
   if(!an||!an.ok){el.classList.add('hidden');el.innerHTML='';return}
-  const T=TRADES[an.trade];
-  const confC=an.ai?'bg-blue-100 text-blue-800':an.conf==='Strong match'?'bg-blue-100 text-blue-800':an.conf==='Good match'?'bg-blue-100 text-blue-800':'bg-amber-100 text-amber-900';
+  const urgent=an.ai&&an.ai.urgency!=='flexible';
   el.classList.remove('hidden');
-  el.innerHTML=`<div class="card-in bg-white rounded-2xl border border-slate-200 shadow-lg shadow-navy-900/5 p-4 sm:p-5 flex flex-col sm:flex-row gap-4 sm:items-center">
-    <div class="flex-1">
-      <div class="flex flex-wrap items-center gap-2">
-        <p class="text-lg font-bold text-navy-900">Looks like a job for ${aOr(an.trade)}</p>
-        <span class="text-xs font-bold rounded-full px-2.5 py-1 ${confC}">${an.ai?ic('spark','h-3 w-3 inline -mt-0.5 mr-0.5',2.6)+'AI match':an.conf}</span>
-        ${an.ai&&an.ai.urgency!=='flexible'?`<span class="text-xs font-bold rounded-full px-2.5 py-1 ${an.ai.urgency==='emergency'?'bg-blue-100 text-blue-800':'bg-amber-100 text-amber-900'}">${an.ai.urgency==='emergency'?'Urgent':'Needs doing soon'}</span>`:''}
-      </div>
-      ${an.ai&&an.ai.summary?`<p class="text-sm text-slate-700 mt-1 font-medium">${esc(an.ai.summary)}</p>`:''}
-      ${state.aiBusy?`<p class="text-xs text-blue-700 font-semibold mt-1 animate-pulse">${ic('spark','h-3 w-3 inline -mt-0.5 mr-1',2.6)}AI is checking for the best person…</p>`:''}
-      <p class="text-sm text-slate-500 mt-0.5">From “${esc(an.text)}”${an.fixes.length?` · read ${an.fixes.map(f=>`“${esc(f.from)}” as “${esc(f.to)}”`).join(', ')}`:''}</p>
-      <div class="mt-2.5 flex flex-wrap gap-1.5">${an.skills.length?an.skills.map(s=>`<span class="inline-flex items-center gap-1 text-xs font-semibold rounded-lg bg-amber-100 text-amber-900 px-2 py-1">${ic('check','h-3.5 w-3.5',2.8)}${esc(s.skill)}</span>`).join(''):`<span class="text-xs text-slate-500">Showing every ${an.trade.toLowerCase()} near you</span>`}</div>
+  el.innerHTML=`<div class="card-in pick !pl-5 py-1">
+    <p class="font-display text-[24px] sm:text-[28px] leading-snug font-medium tracking-[-0.01em] text-navy-950">Looks like a job for ${aOr(an.trade)}.</p>
+    ${an.ai&&an.ai.summary?`<p class="mt-1 text-[16px] text-navy-700">${esc(an.ai.summary)}</p>`:''}
+    <div class="mt-3 flex flex-wrap items-center gap-2">
+      ${an.skills.length?an.skills.map(s=>`<span class="tag on">${esc(s.skill)}</span>`).join(''):`<span class="text-[14px] text-navy-600">Showing every ${an.trade.toLowerCase()} near you</span>`}
+      ${urgent?`<span class="tag !text-white !bg-navy-950 !shadow-none">${an.ai.urgency==='emergency'?'Urgent':'Needs doing soon'}</span>`:''}
     </div>
-    <div class="text-sm sm:text-right shrink-0">
-      <p class="text-slate-500">Not quite right?</p>
-      <button type="button" data-trade="All" class="font-semibold text-navy-700 hover:text-amber-600 underline underline-offset-4">Choose a trade yourself</button>
-    </div>
+    <p class="mt-3 text-[14px] text-navy-600">${an.ai?'Matched by AI':an.conf} from “${esc(an.text)}”${an.fixes.length?`, reading ${an.fixes.map(f=>`“${esc(f.from)}” as “${esc(f.to)}”`).join(', ')}`:''}.
+      <button type="button" data-trade="All" class="ml-1 font-semibold text-navy-950 underline underline-offset-4 decoration-navy-300 hover:decoration-amber-500">Choose the trade yourself</button></p>
+    ${state.aiBusy?`<p class="mt-2 text-[14px] font-medium text-amber-600 animate-pulse">Checking who’s best for this job…</p>`:''}
   </div>`;
 }
 
@@ -507,57 +586,51 @@ function stars(r){
 const initials=n=>n.split(' ').map(x=>x[0]).join('');
 
 function card(w,i,showMatch){
-  const T=TRADES[w.trade],a=avail(w.next);
-  const skills=[...w.match,...w.skills.filter(s=>!w.match.includes(s))];
-  return `<article class="card-in group bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-xl hover:shadow-navy-900/10 hover:-translate-y-0.5 hover:border-navy-200 transition flex flex-col" style="animation-delay:${Math.min(i,10)*45}ms">
-    <div class="flex items-start gap-3">
-      <div class="relative shrink-0">
-        <div class="h-14 w-14 rounded-full overflow-hidden ring-2 ring-white shadow-sm">${avatar(w,56)}</div>
+  const a=avail(w.next);
+  const skills=[...w.match,...w.skills.filter(s=>!w.match.includes(s))].slice(0,6);
+  const badge=w.verified?'<span class="text-[13px] font-semibold text-amber-600" title="ID-checked and insured">Verified</span>':w.real?'<span class="text-[13px] font-medium text-navy-500">Not yet verified</span>':'<span class="text-[13px] font-medium text-navy-500">Sample</span>';
+  return `<article class="prow card-in">
+    <div class="ph">${avatar(w,96)}</div>
+    <div>
+      <div class="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+        <h3 class="font-display text-[22px] sm:text-[24px] leading-tight font-semibold tracking-[-0.01em] text-navy-950">${esc(w.name)}</h3>${badge}
       </div>
-      <div class="flex-1">
-        <div class="flex items-center gap-1.5"><h3 class="font-bold text-navy-900 truncate">${esc(w.name)}</h3>${w.verified?`<span class="shrink-0 text-[11px] font-semibold text-blue-700 bg-blue-50 rounded px-1.5 py-0.5" title="ID-checked and insured">Verified</span>`:w.real?'<span class="shrink-0 text-[11px] font-semibold text-slate-500 bg-slate-100 rounded px-1.5 py-0.5">Unverified</span>':''}</div>
-        <p class="text-sm text-slate-500 truncate">${w.trade}${w.tag&&w.tag!==w.trade?' · '+esc(w.tag):''}</p>
-        <div class="flex items-center gap-1.5 mt-1">${w.rating==null?'<span class="text-xs font-bold text-amber-900 bg-amber-100 rounded-full px-2 py-0.5">New on Jone</span><span class="text-xs text-slate-500">No reviews yet</span>':`${stars(w.rating)}<span class="text-sm font-bold text-slate-800">${w.rating.toFixed(1)}</span><span class="text-xs text-slate-500">(${w.reviews} reviews)</span>`}</div>
-      </div>
-      ${showMatch?`<div class="text-right shrink-0"><div class="text-[11px] text-slate-500">Match</div><div class="text-lg font-extrabold text-navy-800 leading-tight">${w.pct}%</div></div>`:''}
+      <p class="mt-0.5 text-[15px] text-navy-700">${w.trade}${w.tag&&w.tag!==w.trade?', '+esc(w.tag):''}</p>
+      <p class="mt-1.5 flex items-center gap-2 text-[14px] text-navy-600">${w.rating==null?'New on Jone, no reviews yet':`${stars(w.rating)}<span><b class="font-semibold text-navy-950">${w.rating.toFixed(1)}</b> from ${w.reviews} reviews</span>`}</p>
+      ${w.aiPick!=null?`<div class="pick mt-4"><p class="text-[14px] font-semibold text-amber-600">${w.aiPick===0?'Best fit for this job':'Also a strong fit'}</p>${w.aiReason?`<p class="text-[15px] text-navy-800">${esc(w.aiReason)}</p>`:''}</div>`:''}
+      <p class="mt-3 text-[15px] leading-relaxed text-navy-700 max-w-[62ch]">${esc(w.bio)}</p>
+      <div class="mt-3 flex flex-wrap gap-1.5">${skills.map(s=>`<span class="tag${w.match.includes(s)?' on':''}">${esc(s)}</span>`).join('')}</div>
+      <p class="mt-3 text-[13px] text-navy-500">${w.real?`Joined ${esc(joinedText(w.joined))}, based in ${esc(w.areaName)}`:`${w.jobs} jobs done, on Jone since ${w.since}`}</p>
+      ${w.mine?'<button type="button" data-join class="mt-2 text-[14px] font-semibold text-navy-950 underline underline-offset-4">Edit my listing</button>':''}
     </div>
-    ${w.aiPick!=null?`<div class="mt-3 rounded-xl bg-blue-50 ring-1 ring-blue-200 px-3 py-2 text-sm text-blue-900"><b class="inline-flex items-center gap-1">${ic('spark','h-3.5 w-3.5',2.6)}${w.aiPick===0?'AI’s top pick':'AI pick #'+(w.aiPick+1)}</b>${w.aiReason?` <span class="text-blue-800">· ${esc(w.aiReason)}</span>`:''}</div>`:''}
-    <p class="mt-3 text-sm text-slate-600 leading-snug">${esc(w.bio)}</p>
-    <p class="mt-1.5 text-xs text-slate-400">${w.real?`Joined ${esc(joinedText(w.joined))} · based in ${esc(w.areaName)}`:`${w.jobs} jobs done · On Jone since ${w.since} · <span class="font-semibold text-slate-500">Sample</span>`}</p>
-    ${w.mine||(isOwner&&w.real)?`<div class="mt-2 flex flex-wrap gap-3 text-xs font-semibold">${w.mine?'<button type="button" data-join class="text-navy-700 underline underline-offset-2">Edit my listing</button>':''}${isOwner&&w.real?`<button type="button" data-verify="${esc(w.docId)}" class="text-blue-700 underline underline-offset-2">${w.verified?'Remove verified badge':'Mark as verified'}</button>`:''}</div>`:''}
-    <div class="mt-3 grid grid-cols-2 gap-2 text-sm">
-      <div class="rounded-xl bg-slate-50 px-3 py-2"><div class="text-xs text-slate-500">Hourly rate</div><div class="font-bold text-slate-900">£${w.rate}<span class="font-medium text-slate-500">/hr</span></div></div>
-      <div class="rounded-xl bg-slate-50 px-3 py-2"><div class="text-xs text-slate-500">Distance</div><div class="font-bold text-slate-900 flex items-center gap-1">${ic('pin','h-3.5 w-3.5 text-amber-600',2.4)}${w.dist.toFixed(1)} miles away</div></div>
-    </div>
-    <div class="mt-3"><span class="inline-flex items-center gap-1.5 text-xs font-semibold rounded-full px-2.5 py-1 ring-1 ring-inset ${a.c}"><span class="h-1.5 w-1.5 rounded-full ${a.d}"></span>${a.t}</span></div>
-    <div class="mt-3 flex flex-wrap gap-1.5">${skills.map(s=>w.match.includes(s)
-      ?`<span class="inline-flex items-center gap-1 text-xs font-semibold rounded-lg bg-amber-100 text-amber-900 ring-1 ring-amber-300 px-2 py-1">${ic('check','h-3 w-3',3)}${esc(s)}</span>`
-      :`<span class="text-xs font-medium rounded-lg bg-slate-100 text-slate-600 px-2 py-1">${esc(s)}</span>`).join('')}</div>
-    <div class="mt-auto pt-4 flex items-center justify-between gap-3">
-      <p class="text-xs text-slate-500">Call-out <b class="text-slate-800 text-sm">£${w.callout}</b></p>
-      <button type="button" data-book="${w.id}" class="h-11 px-5 rounded-xl bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-white font-bold text-sm transition">Book now</button>
+    <div class="side">
+      <p class="price font-display text-[30px] leading-none font-semibold text-navy-950">£${w.rate}<span class="font-sans text-[15px] font-medium text-navy-600">/hr</span></p>
+      <p class="text-[14px] text-navy-600 md:mt-1.5">£${w.callout} call-out</p>
+      <p class="text-[14px] text-navy-700 md:mt-4"><span class="dot ${w.next===0?'bg-amber-500':w.next===1?'bg-navy-950':'bg-navy-300'}"></span>${a.t}</p>
+      <p class="text-[14px] text-navy-600 md:mt-1">${w.dist.toFixed(1)} miles away${showMatch?`, ${w.pct}% match`:''}</p>
+      <button type="button" data-book="${w.id}" class="ml-auto md:ml-0 md:mt-5 h-11 px-6 rounded-lg bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white text-[15px] font-semibold transition-colors">Book ${esc(w.name.split(' ')[0])}</button>
     </div>
   </article>`;
 }
 
 function emptyBox(icon,title,body,buttons){
-  return `<div class="card-in bg-white rounded-2xl border border-dashed border-slate-300 p-8 sm:p-10 text-center">
-    <h3 class="mt-4 text-xl font-bold text-navy-900">${title}</h3>
-    <p class="mt-2 text-slate-600 max-w-md mx-auto">${body}</p>
-    <div class="mt-6 flex flex-wrap justify-center gap-3">${buttons}</div>
+  return `<div class="card-in py-10 border-t border-navy-950">
+    <h3 class="font-display text-[26px] leading-snug font-semibold tracking-[-0.01em] text-navy-950">${title}</h3>
+    <p class="mt-2 text-[16px] leading-relaxed text-navy-700 max-w-[54ch]">${body}</p>
+    ${buttons?`<div class="mt-6 flex flex-wrap gap-3">${buttons}</div>`:''}
   </div>`;
 }
-const btnP='h-11 px-5 rounded-xl bg-amber-500 hover:bg-amber-400 text-white font-bold text-sm transition';
-const btnS='h-11 px-5 rounded-xl bg-white ring-1 ring-slate-300 hover:ring-navy-300 text-navy-900 font-semibold text-sm transition';
+const btnP='h-11 px-5 rounded-lg bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white font-semibold text-[15px] transition-colors';
+const btnS='h-11 px-5 rounded-lg bg-white ring-1 ring-inset ring-navy-200 hover:ring-navy-950 text-navy-950 font-semibold text-[15px] transition-shadow';
 
 function render(){
   renderChips();renderDetect();
   const grid=$('#grid'),empty=$('#empty'),an=state.an;
-  $('#findBtn').classList.toggle('opacity-60',!state.loc);
+  grid.classList.toggle('border-t',!!state.loc);
   if(!state.loc){
     grid.innerHTML='';empty.classList.remove('hidden');
     $('#resTitle').textContent='Where are you?';
-    $('#resSub').textContent='Add your exact location to see tradespeople near you.';
+    $('#resSub').textContent='';
     empty.innerHTML=emptyBox('pin','Enter your postcode first','We need your full postcode to work out who can reach you, how far they’d travel and what they’ll charge.',`<button type="button" data-setloc class="${btnP}">Enter my postcode</button>`);
     return;
   }
@@ -581,7 +654,7 @@ function render(){
   const label=an&&an.ok?(an.skills.length?an.skills.map(s=>s.skill.toLowerCase()).slice(0,2).join(' and '):plural(an.trade)):state.trade==='All'?'tradespeople':plural(state.trade);
   $('#resTitle').textContent=an&&an.ok?`${list.length} ${list.length===1?'pro':'pros'} for ${label}`:`${list.length} ${state.trade==='All'?'tradespeople':label} near ${area.split(',')[0]}`;
   const sortName=$('#sort').selectedOptions[0].textContent.toLowerCase();
-  $('#resSub').textContent=`Within ${state.radius?state.radius+' miles':'any distance'} of ${area}${state.today?' · available today':''} · sorted by ${sortName}`;
+  $('#resSub').textContent=`Within ${state.radius?state.radius+' miles':'any distance'} of ${area}${state.today?', available today':''}, sorted by ${sortName}.`;
   if(!list.length){
     grid.innerHTML='';empty.classList.remove('hidden');
     const btns=[];
@@ -599,7 +672,7 @@ function render(){
 
 /* ---------- Search actions ---------- */
 function runSearch(text,scroll=true){
-  if(!state.loc){pending={q:text};$('#q').value=text.trim();needLoc();return}
+  if(!state.loc){pending={q:text};$('#q').value=text.trim();if($('#loc').value.trim())setLocation($('#loc').value);else needLoc();return}
   state.q=text.trim();
   $('#q').value=state.q;
   $('#clearQ').classList.toggle('hidden',!state.q);
@@ -672,8 +745,8 @@ const PC_FULL=/^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/i,PC_PART=/^[A-Z]{1,2}\d[A-Z\
 const fmtPC=v=>{v=v.toUpperCase().replace(/\s+/g,'');return v.slice(0,-3)+' '+v.slice(-3)};
 function locMsg(text,kind){
   const m=$('#locMsg');m.textContent=text;
-  m.className='mt-2 text-sm '+(kind==='err'?'text-amber-300 font-semibold':kind==='ok'?'text-blue-300 font-semibold':'text-navy-100');
-  $('#locBox').classList.toggle('ring-4',kind==='err');$('#locBox').classList.toggle('ring-amber-400',kind==='err');
+  m.className='mt-3 text-[15px] '+(kind==='err'?'text-amber-600 font-semibold':kind==='ok'?'text-navy-950 font-medium':'text-navy-600');
+  $('#locBox').classList.toggle('err',kind==='err');
 }
 function needLoc(){
   locMsg('Enter your full postcode first, then we’ll show you who can help.','err');
@@ -682,14 +755,14 @@ function needLoc(){
 }
 function busyLoc(on){
   $('#locGo').disabled=on;$('#locGps').disabled=on;
-  $('#locGo').textContent=on?'Checking…':'Set location';
+  $('#findBtn').textContent=on?'Checking postcode…':'Find a pro';
 }
 function applyLoc(r){
   const place=r.admin_ward||r.parish||r.admin_district||r.postcode;
   state.loc={name:`${place}, ${r.postcode}`,pc:r.postcode,lat:r.latitude,lng:r.longitude};
   $('#loc').value=r.postcode;
   $('#locLabel').textContent=r.postcode;
-  locMsg(`Showing pros near ${place} (${r.postcode}). Type a new postcode to change it.`,'ok');
+  locMsg(`Showing pros near ${place}, ${r.postcode}.`,'ok');
   const p=pending;pending=null;
   if(p&&p.q&&p.q.trim())runSearch(p.q);
   else if(p&&p.trade)setTrade(p.trade);
@@ -817,9 +890,9 @@ document.addEventListener('keydown',e=>{
 },true);
 const JOIN_RETURN=new URLSearchParams(location.search).get('join')==='1';
 if(JOIN_RETURN)closeGate();else openGate();
-$('#locForm').addEventListener('submit',e=>{e.preventDefault();setLocation($('#loc').value)});
+$('#locForm').addEventListener('submit',e=>{e.preventDefault();if($('#q').value.trim()&&!pending)pending={q:$('#q').value};setLocation($('#loc').value)});
 $('#locBtn').addEventListener('click',()=>{window.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>{$('#loc').focus({preventScroll:true});$('#loc').select()},250)});
-$('#loc').addEventListener('input',()=>{if($('#locBox').classList.contains('ring-4'))locMsg(state.loc?`Showing pros near ${state.loc.name}. Press Set location to change it.`:'Enter your full postcode so we can find pros who can reach you.')});
+$('#loc').addEventListener('input',()=>{if($('#locBox').classList.contains('err'))locMsg(state.loc?`Showing pros near ${state.loc.name}. Press Enter to change it.`:'We need your full postcode to show who can reach you.')});
 $('#locGps').addEventListener('click',()=>{
   if(!navigator.geolocation){locMsg('Your browser can’t share your location. Type your postcode instead.','err');return}
   busyLoc(true);locMsg('Finding you…');
